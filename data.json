@@ -1,0 +1,115 @@
+{
+ "updated": "2026-12-05",
+ "subjects": [
+  {
+   "id": "math",
+   "name": "الرياضيات",
+   "mark": "١٢",
+   "color": "#e4572e",
+   "unit": "مراجعة اختبار الفترة الثانية",
+   "stopped": "جهّزنا ٣ أنشطة مراجعة من نماذج الاختبار، تُحل على الشاشة.",
+   "next": "نشاط الكسور العشرية، ثم المضاعفات والكسور، ثم بروفة الاختبار قبله بيوم أو يومين.",
+   "watch": "القسمة على عدد عشري، وتبسيط الكسور، والتحويل بين العدد الكسري والكسر غير الفعلي.",
+   "sources": [
+    {
+     "title": "نموذج اختبار ١",
+     "file": "math/exam-model-1.pdf"
+    },
+    {
+     "title": "نموذج اختبار ٢",
+     "file": "math/exam-model-2.pdf"
+    },
+    {
+     "title": "نموذج اختبار (سكري)",
+     "file": "math/exam-model-sukari.pdf"
+    }
+   ]
+  },
+  {
+   "id": "english",
+   "name": "الإنجليزي",
+   "mark": "Aa",
+   "color": "#2a7fb8",
+   "unit": "مراجعة اختبار الفترة الثانية",
+   "stopped": "جهّزنا نشاط مراجعة من نموذجي الاختبار.",
+   "next": "نشاط English Review.",
+   "watch": "",
+   "sources": [
+    {
+     "title": "نموذج اختبار ١",
+     "file": "english/exam-model-1.pdf"
+    },
+    {
+     "title": "نموذج اختبار Top Goal 3",
+     "file": "english/exam-topgoal3.pdf"
+    }
+   ]
+  },
+  {
+   "id": "science",
+   "name": "العلوم",
+   "mark": "⚗",
+   "color": "#3a9a5b",
+   "unit": "",
+   "stopped": "",
+   "next": "",
+   "watch": "",
+   "sources": []
+  },
+  {
+   "id": "arabic",
+   "name": "لغتي",
+   "mark": "ض",
+   "color": "#8a5cc2",
+   "unit": "",
+   "stopped": "",
+   "next": "",
+   "watch": "",
+   "sources": []
+  },
+  {
+   "id": "islamic",
+   "name": "الدراسات الإسلامية",
+   "mark": "۞",
+   "color": "#1f8a83",
+   "unit": "",
+   "stopped": "",
+   "next": "",
+   "watch": "",
+   "sources": []
+  },
+  {
+   "id": "social",
+   "name": "الدراسات الاجتماعية",
+   "mark": "◎",
+   "color": "#c98a12",
+   "unit": "",
+   "stopped": "",
+   "next": "",
+   "watch": "",
+   "sources": []
+  },
+  {
+   "id": "digital",
+   "name": "المهارات الرقمية",
+   "mark": "</>",
+   "color": "#4a5bd1",
+   "unit": "",
+   "stopped": "",
+   "next": "",
+   "watch": "",
+   "sources": []
+  },
+  {
+   "id": "other",
+   "name": "مواد أخرى",
+   "mark": "+",
+   "color": "#7b7f86",
+   "unit": "",
+   "stopped": "",
+   "next": "",
+   "watch": "",
+   "sources": []
+  }
+ ]
+}

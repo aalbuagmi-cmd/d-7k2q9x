@@ -1,0 +1,1552 @@
+{
+ "activities": [
+  {
+   "id": "mama-level",
+   "who": "mama",
+   "subject": "mama-en",
+   "lang": "en",
+   "title": "Where do I start?",
+   "sub": "تحديد المستوى · ٥ دقائق",
+   "minutes": 5,
+   "skills": {
+    "a0": "الكلمات الأساسية",
+    "a1": "الجمل اليومية",
+    "a2": "المحادثة والقراءة"
+   },
+   "steps": [
+    {
+     "id": "l1",
+     "skill": "a0",
+     "kind": "choice",
+     "prompt": "What is this? 🍎",
+     "ar": "اختاري الكلمة الصحيحة.",
+     "options": [
+      "an apple",
+      "a car",
+      "a book"
+     ],
+     "correct": 0,
+     "hints": [
+      "شكلها فاكهة حمراء.",
+      "apple تعني تفاحة."
+     ],
+     "example": "مثال: 🍌 = a banana."
+    },
+    {
+     "id": "l2",
+     "skill": "a0",
+     "kind": "choice",
+     "prompt": "\"Good morning\" means:",
+     "ar": "اختاري المعنى.",
+     "options": [
+      "صباح الخير",
+      "تصبحين على خير",
+      "مع السلامة"
+     ],
+     "correct": 0,
+     "hints": [
+      "morning تعني الصباح.",
+      "good تعني جيد أو خير."
+     ],
+     "example": "مثال: Good night = تصبحين على خير."
+    },
+    {
+     "id": "l3",
+     "skill": "a0",
+     "kind": "choice",
+     "prompt": "How many? 🖐️",
+     "ar": "كم إصبعًا؟",
+     "options": [
+      "three",
+      "five",
+      "ten"
+     ],
+     "correct": 1,
+     "hints": [
+      "عدّي الأصابع.",
+      "one, two, three, four, ..."
+     ],
+     "example": "مثال: ✌️ = two."
+    },
+    {
+     "id": "l4",
+     "skill": "a1",
+     "kind": "choice",
+     "prompt": "I ___ a teacher.",
+     "ar": "اختاري الكلمة الناقصة.",
+     "options": [
+      "am",
+      "is",
+      "are"
+     ],
+     "correct": 0,
+     "hints": [
+      "مع I نستعمل كلمة واحدة دائمًا.",
+      "I am, you are, she is."
+     ],
+     "example": "مثال: I am happy."
+    },
+    {
+     "id": "l5",
+     "skill": "a1",
+     "kind": "choice",
+     "prompt": "Where ___ you live?",
+     "ar": "اختاري الكلمة الناقصة.",
+     "options": [
+      "do",
+      "does",
+      "is"
+     ],
+     "correct": 0,
+     "hints": [
+      "السؤال مع you في المضارع.",
+      "Do you ...? Does she ...?"
+     ],
+     "example": "مثال: Do you like coffee?"
+    },
+    {
+     "id": "l6",
+     "skill": "a1",
+     "kind": "choice",
+     "prompt": "She ___ to the market yesterday.",
+     "ar": "اختاري الكلمة الناقصة.",
+     "options": [
+      "go",
+      "goes",
+      "went"
+     ],
+     "correct": 2,
+     "hints": [
+      "yesterday تعني أمس، يعني ماضي.",
+      "الماضي من go كلمة مختلفة تمامًا."
+     ],
+     "example": "مثال: I ate rice yesterday."
+    },
+    {
+     "id": "l7",
+     "skill": "a2",
+     "kind": "choice",
+     "prompt": "\"Could you help me, please?\" is:",
+     "ar": "ما نوع هذه الجملة؟",
+     "options": [
+      "a polite request",
+      "an order",
+      "a complaint"
+     ],
+     "correct": 0,
+     "hints": [
+      "please وcould تجعل الكلام مؤدبًا.",
+      "request تعني طلب."
+     ],
+     "example": "مثال: Could you open the door, please? طلب مؤدب."
+    },
+    {
+     "id": "l8",
+     "skill": "a2",
+     "kind": "choice",
+     "prompt": "Read: \"The clinic opens at 8 but the doctor arrives at 9.\" When can you see the doctor?",
+     "ar": "اقرئي الجملة واختاري.",
+     "options": [
+      "at 8",
+      "at 9",
+      "at 10"
+     ],
+     "correct": 1,
+     "hints": [
+      "clinic تعني العيادة، arrives تعني يصل.",
+      "متى يصل الطبيب؟"
+     ],
+     "example": "مثال: The shop opens at 10. نقدر نشتري الساعة 10."
+    },
+    {
+     "id": "l9",
+     "skill": "a2",
+     "kind": "choice",
+     "prompt": "\"I have been learning English for two months.\" This means:",
+     "ar": "اختاري المعنى.",
+     "options": [
+      "بدأت قبل شهرين وما زلت أتعلم",
+      "سأتعلم بعد شهرين",
+      "تعلمت شهرين ثم توقفت"
+     ],
+     "correct": 0,
+     "hints": [
+      "have been learning تعني شيئًا بدأ وما زال مستمرًا.",
+      "for two months تعني لمدة شهرين."
+     ],
+     "example": "مثال: I have been working here for a year. ما زلت أعمل هنا."
+    },
+    {
+     "id": "refl",
+     "skill": "",
+     "kind": "reflect",
+     "section": "تكلّمي عن نفسكِ",
+     "prompt": "Answer in English, in your own words.",
+     "questions": [
+      "Tell me about yourself in one or two sentences."
+     ],
+     "key": [
+      "My name is ... I live in ... I have ... children."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mama-u0",
+   "who": "mama",
+   "subject": "mama-en",
+   "lang": "en",
+   "title": "First steps: letters and numbers",
+   "sub": "الوحدة ٠ · البداية: الحروف والأرقام",
+   "minutes": 10,
+   "skills": {
+    "words": "الكلمات",
+    "talk": "المحادثة",
+    "build": "تركيب الجمل"
+   },
+   "steps": [
+    {
+     "id": "pw",
+     "skill": "words",
+     "kind": "picwords",
+     "section": "الصورة والكلمة",
+     "prompt": "Tap a picture, then its word.",
+     "ar": "اضغطي الصورة، ثم الكلمة المناسبة. اضغطي 🔊 لتسمعي.",
+     "pairs": [
+      [
+       "🅰️",
+       "A"
+      ],
+      [
+       "🐝",
+       "B"
+      ],
+      [
+       "🐱",
+       "C"
+      ],
+      [
+       "1️⃣",
+       "one"
+      ],
+      [
+       "2️⃣",
+       "two"
+      ],
+      [
+       "3️⃣",
+       "three"
+      ]
+     ],
+     "hints": [
+      "اضغطي 🔊 لتسمعي.",
+      "الحرف الأول من الكلمة يساعدك."
+     ],
+     "example": ""
+    },
+    {
+     "id": "m1",
+     "skill": "words",
+     "kind": "choice",
+     "prompt": "Which letter does \"apple\" start with?",
+     "ar": "بأي حرف تبدأ كلمة apple (تفاحة)؟",
+     "options": [
+      "A",
+      "B",
+      "C"
+     ],
+     "correct": 0,
+     "hints": [
+      "اسمعي أول صوت في الكلمة.",
+      "آ... apple."
+     ],
+     "example": "مثال: ball تبدأ بـ B."
+    },
+    {
+     "id": "m2",
+     "skill": "words",
+     "kind": "choice",
+     "prompt": "What number is \"four\"?",
+     "ar": "اختاري الرقم.",
+     "options": [
+      "4",
+      "3",
+      "5"
+     ],
+     "correct": 0,
+     "hints": [
+      "one, two, three, ...",
+      "بعد three يجي four."
+     ],
+     "example": "مثال: two = 2."
+    },
+    {
+     "id": "m3",
+     "skill": "words",
+     "kind": "choice",
+     "prompt": "\"Thank you\" means:",
+     "ar": "اختاري المعنى.",
+     "options": [
+      "شكرًا",
+      "مرحبًا",
+      "آسفة"
+     ],
+     "correct": 0,
+     "hints": [
+      "نقولها لما أحد يساعدنا.",
+      "thank تعني يشكر."
+     ],
+     "example": "مثال: Thank you, teacher = شكرًا يا معلمة."
+    },
+    {
+     "id": "m4",
+     "skill": "words",
+     "kind": "choice",
+     "prompt": "\"Yes\" means:",
+     "ar": "اختاري المعنى.",
+     "options": [
+      "نعم",
+      "لا",
+      "ربما"
+     ],
+     "correct": 0,
+     "hints": [
+      "عكسها no.",
+      "no تعني لا."
+     ],
+     "example": "مثال: Yes, please = نعم، لو سمحت."
+    },
+    {
+     "id": "f1",
+     "skill": "words",
+     "kind": "fields",
+     "prompt": "Write the number in English:",
+     "ar": "اكتبي بالإنجليزي: ١ (واحد)",
+     "fields": [
+      {
+       "label": "1 =",
+       "a": [
+        "one"
+       ]
+      }
+     ],
+     "hints": [
+      "ثلاثة حروف تبدأ بـ o.",
+      "o n e"
+     ],
+     "example": "مثال: 2 = two."
+    },
+    {
+     "id": "o1",
+     "skill": "build",
+     "kind": "order",
+     "section": "ركّبي الجملة",
+     "prompt": "Build the greeting:",
+     "ar": "رتّبي: صباح الخير.",
+     "items": [
+      "Good",
+      "morning."
+     ],
+     "correct": [
+      "Good",
+      "morning."
+     ],
+     "hints": [
+      "ابدئي بـ Good.",
+      "Good ..."
+     ],
+     "example": "مثال: Good night."
+    },
+    {
+     "id": "m5",
+     "skill": "talk",
+     "kind": "choice",
+     "prompt": "Someone says \"Hello!\" You say:",
+     "ar": "شخص يسلّم عليكِ.",
+     "options": [
+      "Hello!",
+      "Goodbye!",
+      "Thank you!"
+     ],
+     "correct": 0,
+     "hints": [
+      "نرد التحية بمثلها.",
+      "hello = مرحبًا."
+     ],
+     "example": "مثال: Hi! رد: Hi!",
+     "section": "حوار"
+    },
+    {
+     "id": "refl",
+     "skill": "",
+     "kind": "reflect",
+     "section": "تكلّمي عن نفسكِ",
+     "prompt": "Answer in English, in your own words.",
+     "questions": [
+      "Say hello and say your name."
+     ],
+     "key": [
+      "Hello! My name is ..."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mama-u1",
+   "who": "mama",
+   "subject": "mama-en",
+   "lang": "en",
+   "title": "Hello! Nice to meet you",
+   "sub": "الوحدة ١ · التعارف",
+   "minutes": 10,
+   "skills": {
+    "words": "الكلمات",
+    "talk": "المحادثة",
+    "build": "تركيب الجمل"
+   },
+   "steps": [
+    {
+     "id": "pw",
+     "skill": "words",
+     "kind": "picwords",
+     "section": "الصورة والكلمة",
+     "prompt": "Tap a picture, then its word.",
+     "ar": "اضغطي الصورة، ثم الكلمة المناسبة. اضغطي 🔊 لتسمعي.",
+     "pairs": [
+      [
+       "👋",
+       "hello"
+      ],
+      [
+       "🙂",
+       "fine"
+      ],
+      [
+       "👩",
+       "woman"
+      ],
+      [
+       "🏠",
+       "home"
+      ],
+      [
+       "🇸🇦",
+       "Saudi Arabia"
+      ],
+      [
+       "👨‍👩‍👧‍👧",
+       "family"
+      ]
+     ],
+     "hints": [
+      "اضغطي 🔊 لتسمعي الكلمة.",
+      "family تعني عائلة، fine تعني بخير."
+     ],
+     "example": ""
+    },
+    {
+     "id": "m1",
+     "skill": "talk",
+     "kind": "choice",
+     "prompt": "Someone says: \"How are you?\" You say:",
+     "ar": "شخص يسألكِ: كيف حالك؟",
+     "options": [
+      "I am fine, thank you.",
+      "My name is Sara.",
+      "I am from Riyadh."
+     ],
+     "correct": 0,
+     "hints": [
+      "How are you تسأل عن الحال.",
+      "fine تعني بخير."
+     ],
+     "example": "مثال: How are you? رد: Good, thanks.",
+     "section": "حوار"
+    },
+    {
+     "id": "m2",
+     "skill": "talk",
+     "kind": "choice",
+     "prompt": "\"Nice to meet you\" means:",
+     "ar": "اختاري المعنى.",
+     "options": [
+      "تشرفت بمعرفتك",
+      "أراك لاحقًا",
+      "من أين أنت؟"
+     ],
+     "correct": 0,
+     "hints": [
+      "meet تعني نقابل أو نتعرّف.",
+      "نقولها أول مرة نقابل شخصًا."
+     ],
+     "example": "مثال: Nice to meet you, too. والرد: وأنا كذلك."
+    },
+    {
+     "id": "o1",
+     "skill": "build",
+     "kind": "order",
+     "section": "ركّبي الجملة",
+     "prompt": "Build the sentence:",
+     "ar": "رتّبي: اسمي سارة (جرّبي اسمكِ بعدها!).",
+     "items": [
+      "My",
+      "is",
+      "name",
+      "Sara."
+     ],
+     "correct": [
+      "My",
+      "name",
+      "is",
+      "Sara."
+     ],
+     "hints": [
+      "ابدئي بـ My.",
+      "My name is ..."
+     ],
+     "example": "مثال: My name is Sara."
+    },
+    {
+     "id": "m3",
+     "skill": "build",
+     "kind": "choice",
+     "prompt": "I ___ from Saudi Arabia.",
+     "ar": "اختاري الكلمة الناقصة.",
+     "options": [
+      "am",
+      "is",
+      "are"
+     ],
+     "correct": 0,
+     "hints": [
+      "مع I نستعمل am.",
+      "I am, she is, they are."
+     ],
+     "example": "مثال: I am from Jeddah."
+    },
+    {
+     "id": "f1",
+     "skill": "words",
+     "kind": "fields",
+     "prompt": "Write the word in English:",
+     "ar": "اكتبي بالإنجليزي: عائلة",
+     "fields": [
+      {
+       "label": "family =",
+       "a": [
+        "family"
+       ]
+      }
+     ],
+     "hints": [
+      "تبدأ بحرف f.",
+      "f a m i l y"
+     ],
+     "example": "مثال: house = بيت."
+    },
+    {
+     "id": "m4",
+     "skill": "talk",
+     "kind": "choice",
+     "prompt": "Someone asks: \"Where are you from?\" You say:",
+     "ar": "شخص يسأل: من وين أنتِ؟",
+     "options": [
+      "I am from Riyadh.",
+      "I am fine.",
+      "I am a mother."
+     ],
+     "correct": 0,
+     "hints": [
+      "from تعني من (مكان).",
+      "الجواب يذكر مدينة أو بلد."
+     ],
+     "example": "مثال: Where are you from? I am from Dammam.",
+     "section": "حوار"
+    },
+    {
+     "id": "o2",
+     "skill": "build",
+     "kind": "order",
+     "section": "ركّبي الجملة",
+     "prompt": "Build the question:",
+     "ar": "رتّبي: من أين أنتِ؟",
+     "items": [
+      "are",
+      "you",
+      "Where",
+      "from?"
+     ],
+     "correct": [
+      "Where",
+      "are",
+      "you",
+      "from?"
+     ],
+     "hints": [
+      "السؤال يبدأ بـ Where.",
+      "Where are you ...?"
+     ],
+     "example": "مثال: Where are you going?"
+    },
+    {
+     "id": "refl",
+     "skill": "",
+     "kind": "reflect",
+     "section": "تكلّمي عن نفسكِ",
+     "prompt": "Answer in English, in your own words.",
+     "questions": [
+      "Introduce yourself: your name and your city."
+     ],
+     "key": [
+      "My name is ... I am from ..."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mama-u2",
+   "who": "mama",
+   "subject": "mama-en",
+   "lang": "en",
+   "title": "My home and family",
+   "sub": "الوحدة ٢ · البيت والعائلة",
+   "minutes": 10,
+   "skills": {
+    "words": "الكلمات",
+    "talk": "المحادثة",
+    "build": "تركيب الجمل"
+   },
+   "steps": [
+    {
+     "id": "pw",
+     "skill": "words",
+     "kind": "picwords",
+     "section": "الصورة والكلمة",
+     "prompt": "Tap a picture, then its word.",
+     "ar": "اضغطي الصورة، ثم الكلمة المناسبة. اضغطي 🔊 لتسمعي.",
+     "pairs": [
+      [
+       "🛏️",
+       "bedroom"
+      ],
+      [
+       "🍳",
+       "kitchen"
+      ],
+      [
+       "🛋️",
+       "living room"
+      ],
+      [
+       "👧",
+       "daughter"
+      ],
+      [
+       "👨",
+       "husband"
+      ],
+      [
+       "🚿",
+       "bathroom"
+      ]
+     ],
+     "hints": [
+      "اضغطي 🔊 لتسمعي الكلمة.",
+      "daughter تعني بنت، husband تعني زوج."
+     ],
+     "example": ""
+    },
+    {
+     "id": "m1",
+     "skill": "words",
+     "kind": "choice",
+     "prompt": "\"I have two daughters.\" means:",
+     "ar": "اختاري المعنى.",
+     "options": [
+      "عندي بنتان",
+      "عندي ولدان",
+      "عندي أختان"
+     ],
+     "correct": 0,
+     "hints": [
+      "daughters جمع daughter.",
+      "daughter تعني بنت."
+     ],
+     "example": "مثال: I have one son = عندي ولد واحد."
+    },
+    {
+     "id": "m2",
+     "skill": "build",
+     "kind": "choice",
+     "prompt": "My daughters ___ at school.",
+     "ar": "اختاري الكلمة الناقصة.",
+     "options": [
+      "is",
+      "are",
+      "am"
+     ],
+     "correct": 1,
+     "hints": [
+      "daughters جمع.",
+      "مع الجمع نستعمل are."
+     ],
+     "example": "مثال: The children are at home."
+    },
+    {
+     "id": "o1",
+     "skill": "build",
+     "kind": "order",
+     "section": "ركّبي الجملة",
+     "prompt": "Build the sentence:",
+     "ar": "رتّبي: أنا أطبخ في المطبخ.",
+     "items": [
+      "I",
+      "in",
+      "the",
+      "cook",
+      "kitchen."
+     ],
+     "correct": [
+      "I",
+      "cook",
+      "in",
+      "the",
+      "kitchen."
+     ],
+     "hints": [
+      "ابدئي بـ I ثم الفعل.",
+      "I cook in ..."
+     ],
+     "example": "مثال: I sleep in the bedroom."
+    },
+    {
+     "id": "m3",
+     "skill": "talk",
+     "kind": "choice",
+     "prompt": "Your friend asks: \"How many children do you have?\" You say:",
+     "ar": "صديقتك تسأل: كم طفل عندك؟",
+     "options": [
+      "I have four children.",
+      "I am forty.",
+      "My children are fine."
+     ],
+     "correct": 0,
+     "hints": [
+      "How many تسأل عن العدد.",
+      "children تعني أطفال."
+     ],
+     "example": "مثال: How many sisters do you have? I have two sisters.",
+     "section": "حوار"
+    },
+    {
+     "id": "f1",
+     "skill": "words",
+     "kind": "fields",
+     "prompt": "Write the word in English:",
+     "ar": "اكتبي بالإنجليزي: مطبخ",
+     "fields": [
+      {
+       "label": "kitchen =",
+       "a": [
+        "kitchen"
+       ]
+      }
+     ],
+     "hints": [
+      "تبدأ بحرف k.",
+      "k i t c h e n"
+     ],
+     "example": "مثال: bedroom = غرفة نوم."
+    },
+    {
+     "id": "m4",
+     "skill": "words",
+     "kind": "choice",
+     "prompt": "Where do you wash the dishes?",
+     "ar": "وين تغسلين الصحون؟",
+     "options": [
+      "in the kitchen",
+      "in the bedroom",
+      "in the car"
+     ],
+     "correct": 0,
+     "hints": [
+      "dishes تعني الصحون.",
+      "وين المغسلة عادة؟"
+     ],
+     "example": "مثال: Where do you sleep? In the bedroom."
+    },
+    {
+     "id": "refl",
+     "skill": "",
+     "kind": "reflect",
+     "section": "تكلّمي عن نفسكِ",
+     "prompt": "Answer in English, in your own words.",
+     "questions": [
+      "Tell me about your family in two sentences."
+     ],
+     "key": [
+      "I have ... daughters. My husband is ..."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mama-u3",
+   "who": "mama",
+   "subject": "mama-en",
+   "lang": "en",
+   "title": "At the shop",
+   "sub": "الوحدة ٣ · التسوّق والأسعار",
+   "minutes": 10,
+   "skills": {
+    "words": "الكلمات",
+    "talk": "المحادثة",
+    "build": "تركيب الجمل"
+   },
+   "steps": [
+    {
+     "id": "pw",
+     "skill": "words",
+     "kind": "picwords",
+     "section": "الصورة والكلمة",
+     "prompt": "Tap a picture, then its word.",
+     "ar": "اضغطي الصورة، ثم الكلمة المناسبة. اضغطي 🔊 لتسمعي.",
+     "pairs": [
+      [
+       "🥛",
+       "milk"
+      ],
+      [
+       "🍞",
+       "bread"
+      ],
+      [
+       "💵",
+       "money"
+      ],
+      [
+       "🛒",
+       "cart"
+      ],
+      [
+       "👗",
+       "dress"
+      ],
+      [
+       "👟",
+       "shoes"
+      ]
+     ],
+     "hints": [
+      "اضغطي 🔊 لتسمعي الكلمة.",
+      "money فلوس، shoes حذاء."
+     ],
+     "example": ""
+    },
+    {
+     "id": "m1",
+     "skill": "talk",
+     "kind": "choice",
+     "prompt": "\"How much is this?\" means:",
+     "ar": "اختاري المعنى.",
+     "options": [
+      "بكم هذا؟",
+      "كم عددها؟",
+      "وين هذا؟"
+     ],
+     "correct": 0,
+     "hints": [
+      "How much تسأل عن السعر.",
+      "this تعني هذا."
+     ],
+     "example": "مثال: How much is the bread? بكم الخبز؟",
+     "section": "حوار"
+    },
+    {
+     "id": "m2",
+     "skill": "words",
+     "kind": "choice",
+     "prompt": "It is 25 riyals. Which number is it?",
+     "ar": "اختاري الرقم المكتوب.",
+     "options": [
+      "twenty-five",
+      "fifteen",
+      "fifty"
+     ],
+     "correct": 0,
+     "hints": [
+      "twenty تعني عشرين.",
+      "twenty-five = 20 + 5."
+     ],
+     "example": "مثال: thirty-two = 32."
+    },
+    {
+     "id": "o1",
+     "skill": "build",
+     "kind": "order",
+     "section": "ركّبي الجملة",
+     "prompt": "Build the sentence:",
+     "ar": "رتّبي: أبغى هذا الفستان، لو سمحت.",
+     "items": [
+      "I",
+      "this",
+      "want",
+      "dress,",
+      "please."
+     ],
+     "correct": [
+      "I",
+      "want",
+      "this",
+      "dress,",
+      "please."
+     ],
+     "hints": [
+      "ابدئي بـ I want.",
+      "I want this ..."
+     ],
+     "example": "مثال: I want this bag, please."
+    },
+    {
+     "id": "m3",
+     "skill": "talk",
+     "kind": "choice",
+     "prompt": "The cashier says: \"Cash or card?\" You pay with a card. You say:",
+     "ar": "الكاشير يسأل: كاش أو بطاقة؟",
+     "options": [
+      "Card, please.",
+      "Cash is good.",
+      "No, thank you."
+     ],
+     "correct": 0,
+     "hints": [
+      "card تعني بطاقة.",
+      "نذكر الشيء ثم please."
+     ],
+     "example": "مثال: Tea or coffee? Coffee, please.",
+     "section": "حوار"
+    },
+    {
+     "id": "m4",
+     "skill": "build",
+     "kind": "choice",
+     "prompt": "Do you have this in a bigger ___?",
+     "ar": "اختاري الكلمة الناقصة.",
+     "options": [
+      "size",
+      "price",
+      "day"
+     ],
+     "correct": 0,
+     "hints": [
+      "bigger تعني أكبر.",
+      "نسأل عن المقاس."
+     ],
+     "example": "مثال: Do you have this in red? عندكم منه أحمر؟"
+    },
+    {
+     "id": "f1",
+     "skill": "words",
+     "kind": "fields",
+     "prompt": "Write the word in English:",
+     "ar": "اكتبي بالإنجليزي: حليب",
+     "fields": [
+      {
+       "label": "milk =",
+       "a": [
+        "milk"
+       ]
+      }
+     ],
+     "hints": [
+      "تبدأ بحرف m.",
+      "m i l k"
+     ],
+     "example": "مثال: bread = خبز."
+    },
+    {
+     "id": "refl",
+     "skill": "",
+     "kind": "reflect",
+     "section": "تكلّمي عن نفسكِ",
+     "prompt": "Answer in English, in your own words.",
+     "questions": [
+      "What do you usually buy from the supermarket?"
+     ],
+     "key": [
+      "I usually buy milk, bread and fruit."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mama-u4",
+   "who": "mama",
+   "subject": "mama-en",
+   "lang": "en",
+   "title": "At the clinic",
+   "sub": "الوحدة ٤ · عند الطبيب والصيدلية",
+   "minutes": 10,
+   "skills": {
+    "words": "الكلمات",
+    "talk": "المحادثة",
+    "build": "تركيب الجمل"
+   },
+   "steps": [
+    {
+     "id": "pw",
+     "skill": "words",
+     "kind": "picwords",
+     "section": "الصورة والكلمة",
+     "prompt": "Tap a picture, then its word.",
+     "ar": "اضغطي الصورة، ثم الكلمة المناسبة. اضغطي 🔊 لتسمعي.",
+     "pairs": [
+      [
+       "🤒",
+       "fever"
+      ],
+      [
+       "🤧",
+       "cold"
+      ],
+      [
+       "💊",
+       "medicine"
+      ],
+      [
+       "🩺",
+       "doctor"
+      ],
+      [
+       "🦷",
+       "tooth"
+      ],
+      [
+       "🤕",
+       "headache"
+      ]
+     ],
+     "hints": [
+      "اضغطي 🔊 لتسمعي الكلمة.",
+      "fever حرارة، headache صداع."
+     ],
+     "example": ""
+    },
+    {
+     "id": "m1",
+     "skill": "talk",
+     "kind": "choice",
+     "prompt": "The doctor asks: \"What is the matter?\" This means:",
+     "ar": "الطبيب يسأل.",
+     "options": [
+      "وش فيك؟ (وش المشكلة؟)",
+      "كم عمرك؟",
+      "وين ساكنة؟"
+     ],
+     "correct": 0,
+     "hints": [
+      "matter هنا تعني مشكلة.",
+      "الطبيب يسأل عن الشكوى."
+     ],
+     "example": "مثال: What is wrong? نفس المعنى.",
+     "section": "حوار"
+    },
+    {
+     "id": "m2",
+     "skill": "talk",
+     "kind": "choice",
+     "prompt": "Your daughter has a fever. You say:",
+     "ar": "بنتك عندها حرارة.",
+     "options": [
+      "My daughter has a fever.",
+      "My daughter is a fever.",
+      "My daughter fever has."
+     ],
+     "correct": 0,
+     "hints": [
+      "has تعني عندها.",
+      "My daughter has ..."
+     ],
+     "example": "مثال: My son has a cold."
+    },
+    {
+     "id": "o1",
+     "skill": "build",
+     "kind": "order",
+     "section": "ركّبي الجملة",
+     "prompt": "Build the sentence:",
+     "ar": "رتّبي: عندي صداع من أمس.",
+     "items": [
+      "I",
+      "a",
+      "have",
+      "since",
+      "headache",
+      "yesterday."
+     ],
+     "correct": [
+      "I",
+      "have",
+      "a",
+      "headache",
+      "since",
+      "yesterday."
+     ],
+     "hints": [
+      "ابدئي بـ I have.",
+      "I have a headache ..."
+     ],
+     "example": "مثال: I have a cough since Monday."
+    },
+    {
+     "id": "m3",
+     "skill": "words",
+     "kind": "choice",
+     "prompt": "\"Take this medicine twice a day.\" How many times?",
+     "ar": "كم مرة باليوم؟",
+     "options": [
+      "مرتين",
+      "مرة",
+      "ثلاث مرات"
+     ],
+     "correct": 0,
+     "hints": [
+      "twice تعني مرتين.",
+      "once مرة، twice مرتين."
+     ],
+     "example": "مثال: three times a day = ثلاث مرات يوميًا."
+    },
+    {
+     "id": "m4",
+     "skill": "talk",
+     "kind": "choice",
+     "prompt": "At the pharmacy you need something for a cough. You say:",
+     "ar": "في الصيدلية تحتاجين شيء للكحة.",
+     "options": [
+      "Do you have something for a cough?",
+      "I am a cough.",
+      "Where is the cough?"
+     ],
+     "correct": 0,
+     "hints": [
+      "something for تعني شيء لـ.",
+      "cough تعني كحة."
+     ],
+     "example": "مثال: Do you have something for a headache?",
+     "section": "حوار"
+    },
+    {
+     "id": "f1",
+     "skill": "words",
+     "kind": "fields",
+     "prompt": "Write the word in English:",
+     "ar": "اكتبي بالإنجليزي: دواء",
+     "fields": [
+      {
+       "label": "medicine =",
+       "a": [
+        "medicine"
+       ]
+      }
+     ],
+     "hints": [
+      "تبدأ بحرف m.",
+      "m e d i c i n e"
+     ],
+     "example": "مثال: doctor = طبيب."
+    },
+    {
+     "id": "refl",
+     "skill": "",
+     "kind": "reflect",
+     "section": "تكلّمي عن نفسكِ",
+     "prompt": "Answer in English, in your own words.",
+     "questions": [
+      "Imagine you are at the clinic. Tell the doctor what is wrong."
+     ],
+     "key": [
+      "I have a headache and a fever since yesterday."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mama-u5",
+   "who": "mama",
+   "subject": "mama-en",
+   "lang": "en",
+   "title": "At the café",
+   "sub": "الوحدة ٥ · المطعم والمقهى",
+   "minutes": 10,
+   "skills": {
+    "words": "الكلمات",
+    "talk": "المحادثة",
+    "build": "تركيب الجمل"
+   },
+   "steps": [
+    {
+     "id": "pw",
+     "skill": "words",
+     "kind": "picwords",
+     "section": "الصورة والكلمة",
+     "prompt": "Tap a picture, then its word.",
+     "ar": "اضغطي الصورة، ثم الكلمة المناسبة. اضغطي 🔊 لتسمعي.",
+     "pairs": [
+      [
+       "☕",
+       "coffee"
+      ],
+      [
+       "🍵",
+       "tea"
+      ],
+      [
+       "🥤",
+       "juice"
+      ],
+      [
+       "🍰",
+       "cake"
+      ],
+      [
+       "🧾",
+       "bill"
+      ],
+      [
+       "🍽️",
+       "table"
+      ]
+     ],
+     "hints": [
+      "اضغطي 🔊 لتسمعي الكلمة.",
+      "bill تعني الفاتورة."
+     ],
+     "example": ""
+    },
+    {
+     "id": "m1",
+     "skill": "talk",
+     "kind": "choice",
+     "prompt": "The waiter says: \"Are you ready to order?\" This means:",
+     "ar": "النادل يسأل.",
+     "options": [
+      "جاهزة تطلبين؟",
+      "تبين الفاتورة؟",
+      "كم شخص؟"
+     ],
+     "correct": 0,
+     "hints": [
+      "order تعني تطلب.",
+      "ready تعني جاهز."
+     ],
+     "example": "مثال: Ready to pay? جاهزة تدفعين؟",
+     "section": "حوار"
+    },
+    {
+     "id": "m2",
+     "skill": "talk",
+     "kind": "choice",
+     "prompt": "You want a coffee. You say:",
+     "ar": "تبين قهوة.",
+     "options": [
+      "I'd like a coffee, please.",
+      "I like coffee.",
+      "Coffee is hot."
+     ],
+     "correct": 0,
+     "hints": [
+      "I'd like أكثر أدبًا من I want.",
+      "نختم بـ please."
+     ],
+     "example": "مثال: I'd like a tea, please."
+    },
+    {
+     "id": "o1",
+     "skill": "build",
+     "kind": "order",
+     "section": "ركّبي الجملة",
+     "prompt": "Build the sentence:",
+     "ar": "رتّبي: ممكن الفاتورة، لو سمحت؟",
+     "items": [
+      "I",
+      "Can",
+      "the",
+      "have",
+      "bill,",
+      "please?"
+     ],
+     "correct": [
+      "Can",
+      "I",
+      "have",
+      "the",
+      "bill,",
+      "please?"
+     ],
+     "hints": [
+      "ابدئي بـ Can I.",
+      "Can I have ...?"
+     ],
+     "example": "مثال: Can I have some water, please?"
+    },
+    {
+     "id": "m3",
+     "skill": "build",
+     "kind": "choice",
+     "prompt": "A table ___ four, please.",
+     "ar": "اختاري الكلمة الناقصة.",
+     "options": [
+      "for",
+      "to",
+      "in"
+     ],
+     "correct": 0,
+     "hints": [
+      "نطلب طاولة لأربعة أشخاص.",
+      "for تعني لـ."
+     ],
+     "example": "مثال: A table for two, please."
+    },
+    {
+     "id": "m4",
+     "skill": "talk",
+     "kind": "choice",
+     "prompt": "The waiter asks: \"Anything else?\" You are done. You say:",
+     "ar": "النادل يسأل: شيء ثاني؟",
+     "options": [
+      "No, that's all, thank you.",
+      "Yes, the table.",
+      "I am fine, thank you."
+     ],
+     "correct": 0,
+     "hints": [
+      "that's all تعني بس كذا.",
+      "نشكره بلطف."
+     ],
+     "example": "مثال: Anything else? No, that's all."
+    },
+    {
+     "id": "f1",
+     "skill": "words",
+     "kind": "fields",
+     "prompt": "Write the word in English:",
+     "ar": "اكتبي بالإنجليزي: شاي",
+     "fields": [
+      {
+       "label": "tea =",
+       "a": [
+        "tea"
+       ]
+      }
+     ],
+     "hints": [
+      "ثلاثة حروف تبدأ بـ t.",
+      "t e a"
+     ],
+     "example": "مثال: juice = عصير."
+    },
+    {
+     "id": "refl",
+     "skill": "",
+     "kind": "reflect",
+     "section": "تكلّمي عن نفسكِ",
+     "prompt": "Answer in English, in your own words.",
+     "questions": [
+      "Order your favourite drink in English."
+     ],
+     "key": [
+      "I'd like a ... please."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mama-u6",
+   "who": "mama",
+   "subject": "mama-en",
+   "lang": "en",
+   "title": "At the airport",
+   "sub": "الوحدة ٦ · السفر والمطار",
+   "minutes": 10,
+   "skills": {
+    "words": "الكلمات",
+    "talk": "المحادثة",
+    "build": "تركيب الجمل"
+   },
+   "steps": [
+    {
+     "id": "pw",
+     "skill": "words",
+     "kind": "picwords",
+     "section": "الصورة والكلمة",
+     "prompt": "Tap a picture, then its word.",
+     "ar": "اضغطي الصورة، ثم الكلمة المناسبة. اضغطي 🔊 لتسمعي.",
+     "pairs": [
+      [
+       "✈️",
+       "plane"
+      ],
+      [
+       "🧳",
+       "suitcase"
+      ],
+      [
+       "🛂",
+       "passport"
+      ],
+      [
+       "🎫",
+       "ticket"
+      ],
+      [
+       "🚪",
+       "gate"
+      ],
+      [
+       "🏨",
+       "hotel"
+      ]
+     ],
+     "hints": [
+      "اضغطي 🔊 لتسمعي الكلمة.",
+      "gate البوابة، suitcase شنطة سفر."
+     ],
+     "example": ""
+    },
+    {
+     "id": "m1",
+     "skill": "talk",
+     "kind": "choice",
+     "prompt": "\"Can I see your passport, please?\" means:",
+     "ar": "موظف المطار يقول.",
+     "options": [
+      "ممكن أشوف جوازك؟",
+      "وين تذكرتك؟",
+      "كم شنطة معك؟"
+     ],
+     "correct": 0,
+     "hints": [
+      "passport جواز السفر.",
+      "Can I see تعني ممكن أشوف."
+     ],
+     "example": "مثال: Can I see your ticket? ممكن أشوف تذكرتك؟",
+     "section": "حوار"
+    },
+    {
+     "id": "m2",
+     "skill": "words",
+     "kind": "choice",
+     "prompt": "\"Your flight is delayed.\" The flight is:",
+     "ar": "الرحلة.",
+     "options": [
+      "متأخرة",
+      "ملغاة",
+      "مبكرة"
+     ],
+     "correct": 0,
+     "hints": [
+      "delayed تعني متأخرة.",
+      "cancelled تعني ملغاة."
+     ],
+     "example": "مثال: The bus is delayed = الباص متأخر."
+    },
+    {
+     "id": "o1",
+     "skill": "build",
+     "kind": "order",
+     "section": "ركّبي الجملة",
+     "prompt": "Build the question:",
+     "ar": "رتّبي: وين البوابة رقم ٥؟",
+     "items": [
+      "is",
+      "gate",
+      "Where",
+      "five?"
+     ],
+     "correct": [
+      "Where",
+      "is",
+      "gate",
+      "five?"
+     ],
+     "hints": [
+      "السؤال يبدأ بـ Where.",
+      "Where is ...?"
+     ],
+     "example": "مثال: Where is the hotel?"
+    },
+    {
+     "id": "m3",
+     "skill": "talk",
+     "kind": "choice",
+     "prompt": "At the hotel you have a booking. You say:",
+     "ar": "عندك حجز في الفندق.",
+     "options": [
+      "I have a reservation.",
+      "I am a hotel.",
+      "I want the airport."
+     ],
+     "correct": 0,
+     "hints": [
+      "reservation تعني حجز.",
+      "I have a ..."
+     ],
+     "example": "مثال: I have a booking for two nights.",
+     "section": "حوار"
+    },
+    {
+     "id": "m4",
+     "skill": "build",
+     "kind": "choice",
+     "prompt": "I ___ travelling with my family.",
+     "ar": "اختاري الكلمة الناقصة.",
+     "options": [
+      "am",
+      "is",
+      "are"
+     ],
+     "correct": 0,
+     "hints": [
+      "مع I نستعمل am.",
+      "I am ...ing = أنا أسوي الشيء الحين."
+     ],
+     "example": "مثال: I am waiting for my husband."
+    },
+    {
+     "id": "f1",
+     "skill": "words",
+     "kind": "fields",
+     "prompt": "Write the word in English:",
+     "ar": "اكتبي بالإنجليزي: تذكرة",
+     "fields": [
+      {
+       "label": "ticket =",
+       "a": [
+        "ticket"
+       ]
+      }
+     ],
+     "hints": [
+      "تبدأ بحرف t.",
+      "t i c k e t"
+     ],
+     "example": "مثال: plane = طيارة."
+    },
+    {
+     "id": "refl",
+     "skill": "",
+     "kind": "reflect",
+     "section": "تكلّمي عن نفسكِ",
+     "prompt": "Answer in English, in your own words.",
+     "questions": [
+      "Where would you like to travel, and why?"
+     ],
+     "key": [
+      "I would like to travel to ... because ..."
+     ]
+    }
+   ]
+  }
+ ]
+}

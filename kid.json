@@ -1,0 +1,1200 @@
+{
+ "updated": "2026-12-05",
+ "activities": [
+  {
+   "id": "noura-hello-1",
+   "icon": "👋",
+   "en": "Hello!",
+   "ar": "مرحبا",
+   "steps": [
+    {
+     "id": "h-chant",
+     "kind": "chant",
+     "prompt": "Hello song",
+     "ar": "قولا الجمل معها، ولوّح بيدك عند Hello.",
+     "say": "Let's say it together!",
+     "lines": [
+      {
+       "t": "Hello, hello!",
+       "pic": "👋",
+       "act": "wave"
+      },
+      {
+       "t": "How are you?",
+       "pic": "🙂"
+      },
+      {
+       "t": "I'm fine, thank you!",
+       "pic": "😊",
+       "act": "thumbs up"
+      }
+     ],
+     "echo": true,
+     "repeat": 2
+    },
+    {
+     "id": "h-wave",
+     "kind": "do-it",
+     "prompt": "Wave hello!",
+     "ar": "لوّح لها أنت أولًا، ثم اضغطا معًا على 🙌.",
+     "say": "Wave your hand. Hello!",
+     "pic": "👋",
+     "wait": 8
+    },
+    {
+     "id": "h-say",
+     "kind": "say-it",
+     "prompt": "Say: hello",
+     "ar": "اضغط 🎤 ودعها تقولها. إذا لم يفهمها الجهاز، اضغط «قالتها ✓».",
+     "say": "Hello! Now you say: hello. Tap the microphone!",
+     "word": "hello",
+     "pic": "👋",
+     "accept": [
+      "hello",
+      "hallo",
+      "helo",
+      "hullo",
+      "halo",
+      "هلو",
+      "هالو"
+     ],
+     "tries": 2
+    },
+    {
+     "id": "h-name",
+     "kind": "say-it",
+     "prompt": "I'm Noura!",
+     "ar": "قلها أنت عن نفسك أولًا: I'm Baba!",
+     "say": "I'm the teacher. Who are you? Say: I'm Noura!",
+     "word": "I'm Noura",
+     "pic": "👧",
+     "accept": [
+      "noura",
+      "nora",
+      "nura",
+      "i'm noura",
+      "im noura",
+      "i am noura",
+      "نورة",
+      "نوره"
+     ],
+     "tries": 2
+    }
+   ],
+   "subject": "kg-english",
+   "title": "مرحبا"
+  },
+  {
+   "id": "noura-colours-1",
+   "icon": "🎨",
+   "en": "Colours",
+   "ar": "الألوان",
+   "steps": [
+    {
+     "id": "c-chant",
+     "kind": "chant",
+     "prompt": "Colour chant",
+     "ar": "أشر إلى اللون في الغرفة مع كل سطر.",
+     "say": "Colours! Say them with me.",
+     "lines": [
+      {
+       "t": "Red, red, red!",
+       "pic": "🔴"
+      },
+      {
+       "t": "Blue, blue, blue!",
+       "pic": "🔵"
+      },
+      {
+       "t": "Yellow, yellow!",
+       "pic": "🟡"
+      },
+      {
+       "t": "Green, green, green!",
+       "pic": "🟢"
+      }
+     ],
+     "echo": true,
+     "repeat": 1
+    },
+    {
+     "id": "c-red",
+     "kind": "listen-tap",
+     "prompt": "Tap red.",
+     "ar": "دعها تضغط بنفسها، ولا تشر إلى الجواب.",
+     "say": "Red! Tap red.",
+     "word": "red",
+     "options": [
+      "🍎",
+      "🚙",
+      "🍌"
+     ],
+     "words": [
+      "red",
+      "blue",
+      "yellow"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "c-green",
+     "kind": "listen-tap",
+     "prompt": "Tap green.",
+     "ar": "لو تعثرت، قل: green مثل الشجرة.",
+     "say": "Green! Where is green?",
+     "word": "green",
+     "options": [
+      "🔵",
+      "🌳",
+      "🔴"
+     ],
+     "words": [
+      "blue",
+      "green",
+      "red"
+     ],
+     "correct": 1
+    },
+    {
+     "id": "c-pop",
+     "kind": "pop",
+     "prompt": "Pop the balloons!",
+     "ar": "لعبة البالونات: تسمع اللون وتفقع البالونة. خلها تلعب لحالها.",
+     "say": "Balloons! Listen and pop!",
+     "rounds": [
+      {
+       "say": "Pop the red balloon!",
+       "correct": 0,
+       "balloons": [
+        {
+         "c": "#ef4444",
+         "w": "red"
+        },
+        {
+         "c": "#3b82f6",
+         "w": "blue"
+        },
+        {
+         "c": "#facc15",
+         "w": "yellow"
+        }
+       ]
+      },
+      {
+       "say": "Pop the blue balloon!",
+       "correct": 1,
+       "balloons": [
+        {
+         "c": "#22c55e",
+         "w": "green"
+        },
+        {
+         "c": "#3b82f6",
+         "w": "blue"
+        },
+        {
+         "c": "#ef4444",
+         "w": "red"
+        }
+       ]
+      },
+      {
+       "say": "Pop the yellow balloon!",
+       "correct": 2,
+       "balloons": [
+        {
+         "c": "#3b82f6",
+         "w": "blue"
+        },
+        {
+         "c": "#22c55e",
+         "w": "green"
+        },
+        {
+         "c": "#facc15",
+         "w": "yellow"
+        }
+       ]
+      },
+      {
+       "say": "Pop the green balloon!",
+       "correct": 0,
+       "balloons": [
+        {
+         "c": "#22c55e",
+         "w": "green"
+        },
+        {
+         "c": "#facc15",
+         "w": "yellow"
+        },
+        {
+         "c": "#ef4444",
+         "w": "red"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c-blue",
+     "kind": "say-it",
+     "prompt": "Say: blue",
+     "ar": "ردّدها معها مرة إذا ترددت.",
+     "say": "Blue, like the sea. Say: blue.",
+     "word": "blue",
+     "pic": "🔵",
+     "accept": [
+      "blue",
+      "blew",
+      "blu",
+      "bloo",
+      "بلو"
+     ],
+     "tries": 2
+    },
+    {
+     "id": "c-touch",
+     "kind": "do-it",
+     "prompt": "Touch something red!",
+     "ar": "تأكد أن في الغرفة شيئًا أحمر آمنًا (مخدة، كوب بلاستيك).",
+     "say": "Go! Touch something red!",
+     "pic": "🔴",
+     "wait": 10
+    }
+   ],
+   "subject": "kg-english",
+   "title": "الألوان"
+  },
+  {
+   "id": "noura-sounds-sat",
+   "icon": "🐍",
+   "en": "s a t",
+   "ar": "أصوات الحروف",
+   "steps": [
+    {
+     "id": "s-chant",
+     "kind": "chant",
+     "prompt": "Sound chant",
+     "ar": "قل الصوت لا اسم الحرف: «سْ» وليس «إس».",
+     "say": "Letters make sounds! Listen.",
+     "lines": [
+      {
+       "t": "s, s, s: sun!",
+       "pic": "☀️",
+       "act": "wiggle like a snake"
+      },
+      {
+       "t": "a, a, a: ant!",
+       "pic": "🐜",
+       "act": "walk your fingers"
+      },
+      {
+       "t": "t, t, t: tiger!",
+       "pic": "🐯",
+       "act": "tap, tap"
+      }
+     ],
+     "echo": true,
+     "repeat": 2
+    },
+    {
+     "id": "s-trace",
+     "kind": "trace",
+     "prompt": "Trace s",
+     "ar": "على اللابتوب: أمسك يدها على الفأرة، أو دعها ترسمه بإصبعها في الهواء.",
+     "say": "This is s. It says sss, like sun. Trace it!",
+     "letter": "s",
+     "sound": "sss",
+     "word": "sun",
+     "pic": "☀️"
+    },
+    {
+     "id": "s-first",
+     "kind": "listen-tap",
+     "prompt": "Which one starts with sss?",
+     "ar": "مدّ الصوت: سسسسن.",
+     "say": "Sss. Which one starts with sss?",
+     "word": "sss",
+     "options": [
+      "🍎",
+      "☀️",
+      "🐯"
+     ],
+     "words": [
+      "apple",
+      "sun",
+      "tiger"
+     ],
+     "correct": 1
+    },
+    {
+     "id": "a-first",
+     "kind": "listen-tap",
+     "prompt": "Which one starts with a?",
+     "ar": "الصوت a قصير مثل فتحة: أَ.",
+     "say": "A, a, a. Which one starts with a?",
+     "word": "a",
+     "options": [
+      "🐜",
+      "⛺",
+      "☀️"
+     ],
+     "words": [
+      "ant",
+      "tent",
+      "sun"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "t-say",
+     "kind": "say-it",
+     "prompt": "Say: tiger",
+     "ar": "صفّق معها مقطعين: ti-ger.",
+     "say": "Tiger! Ti-ger. Roar! Now you!",
+     "word": "tiger",
+     "pic": "🐯",
+     "accept": [
+      "tiger",
+      "tigar",
+      "taiger",
+      "tiga",
+      "تايقر",
+      "تايجر",
+      "تايغر"
+     ],
+     "tries": 2
+    }
+   ],
+   "subject": "kg-english",
+   "title": "أصوات الحروف"
+  },
+  {
+   "id": "noura-numbers-1",
+   "icon": "🖐️",
+   "en": "1 2 3 4 5",
+   "ar": "الأرقام",
+   "steps": [
+    {
+     "id": "n-chant",
+     "kind": "chant",
+     "prompt": "Count with me",
+     "ar": "ارفعا الأصابع معًا مع كل رقم.",
+     "say": "Show me your fingers. Let's count!",
+     "lines": [
+      {
+       "t": "One!",
+       "pic": "☝️"
+      },
+      {
+       "t": "Two!",
+       "pic": "✌️"
+      },
+      {
+       "t": "Three!",
+       "pic": "🍎🍎🍎"
+      },
+      {
+       "t": "Four!",
+       "pic": "🍎🍎🍎🍎"
+      },
+      {
+       "t": "Five! High five!",
+       "pic": "✋",
+       "act": "high five"
+      }
+     ],
+     "echo": true,
+     "repeat": 1
+    },
+    {
+     "id": "n-three",
+     "kind": "listen-tap",
+     "prompt": "Tap three.",
+     "ar": "دعها تعدّ بإصبعها على الشاشة.",
+     "say": "Three! Tap three apples.",
+     "word": "three",
+     "options": [
+      "🍎🍎",
+      "🍎🍎🍎",
+      "🍎🍎🍎🍎"
+     ],
+     "words": [
+      "two",
+      "three",
+      "four"
+     ],
+     "correct": 1
+    },
+    {
+     "id": "n-clap",
+     "kind": "do-it",
+     "prompt": "Clap two times!",
+     "ar": "صفّق معها وعدّا بالإنجليزي: one, two.",
+     "say": "Clap two times! One, two!",
+     "pic": "👏👏",
+     "wait": 6
+    },
+    {
+     "id": "n-pop",
+     "kind": "pop",
+     "prompt": "Number balloons",
+     "ar": "تسمع الرقم وتفقع البالونة اللي فيها نفس العدد.",
+     "say": "Count and pop!",
+     "rounds": [
+      {
+       "say": "Pop two!",
+       "correct": 1,
+       "balloons": [
+        {
+         "c": "#f472b6",
+         "e": "⭐",
+         "w": "one"
+        },
+        {
+         "c": "#a78bfa",
+         "e": "⭐⭐",
+         "w": "two"
+        },
+        {
+         "c": "#38bdf8",
+         "e": "⭐⭐⭐",
+         "w": "three"
+        }
+       ]
+      },
+      {
+       "say": "Pop four!",
+       "correct": 2,
+       "balloons": [
+        {
+         "c": "#fb923c",
+         "e": "🍎🍎🍎",
+         "w": "three"
+        },
+        {
+         "c": "#4ade80",
+         "e": "🍎",
+         "w": "one"
+        },
+        {
+         "c": "#f472b6",
+         "e": "🍎🍎🍎🍎",
+         "w": "four"
+        }
+       ]
+      },
+      {
+       "say": "Pop five!",
+       "correct": 0,
+       "balloons": [
+        {
+         "c": "#38bdf8",
+         "e": "✋",
+         "w": "five"
+        },
+        {
+         "c": "#facc15",
+         "e": "✌️",
+         "w": "two"
+        },
+        {
+         "c": "#a78bfa",
+         "e": "☝️",
+         "w": "one"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "n-five",
+     "kind": "say-it",
+     "prompt": "Say: five",
+     "ar": "ارفع يدك مفتوحة وهي تقولها.",
+     "say": "Five! Show me five fingers. Say: five!",
+     "word": "five",
+     "pic": "✋",
+     "accept": [
+      "five",
+      "fife",
+      "faiv",
+      "fiv",
+      "فايف"
+     ],
+     "tries": 2
+    }
+   ],
+   "subject": "kg-english",
+   "title": "الأرقام"
+  },
+  {
+   "id": "noura-animals-1",
+   "icon": "🐪",
+   "en": "Animals",
+   "ar": "الحيوانات",
+   "steps": [
+    {
+     "id": "a-chant",
+     "kind": "chant",
+     "prompt": "Animal sounds",
+     "ar": "قلّد صوت الحيوان معها، هذه أكثر خطوة تضحكها.",
+     "say": "What do animals say? Listen!",
+     "lines": [
+      {
+       "t": "The cat says meow!",
+       "pic": "🐱"
+      },
+      {
+       "t": "The cow says moo!",
+       "pic": "🐄"
+      },
+      {
+       "t": "The duck says quack!",
+       "pic": "🦆"
+      }
+     ],
+     "echo": true,
+     "repeat": 2
+    },
+    {
+     "id": "a-camel",
+     "kind": "listen-tap",
+     "prompt": "Tap the camel.",
+     "ar": "camel = جمل. اسألها بالعربي: وين شافت جمل؟",
+     "say": "Camel! Where is the camel?",
+     "word": "camel",
+     "options": [
+      "🐄",
+      "🐱",
+      "🐪"
+     ],
+     "words": [
+      "cow",
+      "cat",
+      "camel"
+     ],
+     "correct": 2
+    },
+    {
+     "id": "a-mem",
+     "kind": "memory",
+     "prompt": "Find the pairs!",
+     "ar": "العبا بالدور: هي بطاقتان ثم أنت.",
+     "say": "Find two the same!",
+     "pairs": [
+      [
+       "🐱",
+       "🐱"
+      ],
+      [
+       "🐄",
+       "🐄"
+      ],
+      [
+       "🦆",
+       "🦆"
+      ]
+     ],
+     "words": {
+      "🐱": "cat",
+      "🐄": "cow",
+      "🦆": "duck"
+     }
+    },
+    {
+     "id": "a-duck",
+     "kind": "do-it",
+     "prompt": "Walk like a duck!",
+     "ar": "امشِ معها مشية البطة وقولا quack.",
+     "say": "Walk like a duck! Quack, quack!",
+     "pic": "🦆",
+     "wait": 10
+    },
+    {
+     "id": "a-cat",
+     "kind": "say-it",
+     "prompt": "Say: cat",
+     "ar": "قل «مياو» ثم cat لتضحك وتقولها.",
+     "say": "Meow! It's a cat. Say: cat!",
+     "word": "cat",
+     "pic": "🐱",
+     "accept": [
+      "cat",
+      "kat",
+      "cut",
+      "kit",
+      "كات"
+     ],
+     "tries": 2
+    }
+   ],
+   "subject": "kg-english",
+   "title": "الحيوانات"
+  },
+  {
+   "id": "noura-sounds-ipn",
+   "icon": "🍕",
+   "en": "i p n",
+   "ar": "أصوات الحروف",
+   "steps": [
+    {
+     "id": "i-chant",
+     "kind": "chant",
+     "prompt": "Sound chant",
+     "ar": "ضع يدها قرب فمها في p لتحس بنفخة الهواء.",
+     "say": "New sounds! Listen.",
+     "lines": [
+      {
+       "t": "i, i, i: insect!",
+       "pic": "🐞",
+       "act": "wiggle your fingers"
+      },
+      {
+       "t": "p, p, p: pizza!",
+       "pic": "🍕",
+       "act": "puff on your hand"
+      },
+      {
+       "t": "n, n, n: nose!",
+       "pic": "👃",
+       "act": "touch your nose"
+      }
+     ],
+     "echo": true,
+     "repeat": 2
+    },
+    {
+     "id": "p-first",
+     "kind": "listen-tap",
+     "prompt": "Which one starts with p?",
+     "ar": "p ليست b: الأولى فيها نفخة هواء.",
+     "say": "P, p, p. Puff! Which one starts with p?",
+     "word": "p",
+     "options": [
+      "🐝",
+      "🍕",
+      "👃"
+     ],
+     "words": [
+      "bee",
+      "pizza",
+      "nose"
+     ],
+     "correct": 1
+    },
+    {
+     "id": "n-trace",
+     "kind": "trace",
+     "prompt": "Trace n",
+     "ar": "امدح طريقتها في المحاولة، لا جمال الشكل.",
+     "say": "This is n. It says nnn, like nose. Trace it!",
+     "letter": "n",
+     "sound": "nnn",
+     "word": "nose",
+     "pic": "👃"
+    },
+    {
+     "id": "p-say",
+     "kind": "say-it",
+     "prompt": "Say: pizza",
+     "ar": "لا تصحح «بيتزا» بالباء الآن، المحاولة هي المهم.",
+     "say": "Pizza! Puff, puff. Say: pizza!",
+     "word": "pizza",
+     "pic": "🍕",
+     "accept": [
+      "pizza",
+      "piza",
+      "pitza",
+      "peetza",
+      "beetza",
+      "بيتزا"
+     ],
+     "tries": 2
+    },
+    {
+     "id": "n-nose",
+     "kind": "do-it",
+     "prompt": "Touch your nose!",
+     "ar": "المس أنفك أنت أيضًا.",
+     "say": "Nnn, nose! Touch your nose!",
+     "pic": "👃",
+     "wait": 6
+    }
+   ],
+   "subject": "kg-english",
+   "title": "أصوات الحروف"
+  },
+  {
+   "id": "noura-body-1",
+   "icon": "🙆",
+   "en": "My body",
+   "ar": "جسمي",
+   "subject": "kg-english",
+   "title": "جسمي",
+   "steps": [
+    {
+     "id": "b-chant",
+     "kind": "chant",
+     "prompt": "Body song",
+     "ar": "المسا كل جزء مع الكلمة.",
+     "say": "Let's say it together!",
+     "lines": [
+      {
+       "t": "Head and nose,",
+       "pic": "🙆",
+       "act": "touch head"
+      },
+      {
+       "t": "Eyes and ears,",
+       "pic": "👀",
+       "act": "touch eyes"
+      },
+      {
+       "t": "Hands and toes!",
+       "pic": "🖐️",
+       "act": "wiggle"
+      }
+     ],
+     "echo": true,
+     "repeat": 2
+    },
+    {
+     "id": "b-nose",
+     "kind": "listen-tap",
+     "prompt": "Tap nose.",
+     "ar": "اسألها: وين خشمك؟ ثم تختار الصورة.",
+     "say": "Nose! Where is the nose?",
+     "word": "nose",
+     "options": [
+      "👂",
+      "👃",
+      "👁️"
+     ],
+     "words": [
+      "ear",
+      "nose",
+      "eye"
+     ],
+     "correct": 1
+    },
+    {
+     "id": "b-hand",
+     "kind": "listen-tap",
+     "prompt": "Tap hand.",
+     "ar": "لو تعثرت، ارفع يدك وقل hand.",
+     "say": "Hand! Tap the hand.",
+     "word": "hand",
+     "options": [
+      "🖐️",
+      "🦶",
+      "👂"
+     ],
+     "words": [
+      "hand",
+      "foot",
+      "ear"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "b-touch",
+     "kind": "do-it",
+     "prompt": "Touch your head!",
+     "ar": "قلها أنت ثم المس رأسك معها.",
+     "say": "Touch your head! Now touch your nose!",
+     "pic": "🙆",
+     "wait": 10
+    },
+    {
+     "id": "b-say",
+     "kind": "say-it",
+     "prompt": "Say: eyes",
+     "ar": "أشر على عينيك وانتظر أن تقولها.",
+     "say": "These are my eyes. Now you say: eyes!",
+     "word": "eyes",
+     "pic": "👀",
+     "accept": [
+      "eyes",
+      "eye",
+      "ice",
+      "ايز",
+      "آيز"
+     ],
+     "tries": 2
+    }
+   ]
+  },
+  {
+   "id": "noura-shapes-1",
+   "icon": "🔺",
+   "en": "Shapes",
+   "ar": "الأشكال",
+   "subject": "kg-english",
+   "title": "الأشكال",
+   "steps": [
+    {
+     "id": "s-chant",
+     "kind": "chant",
+     "prompt": "Shapes song",
+     "ar": "ارسما الشكل في الهواء بإصبعكما.",
+     "say": "Let's say it together!",
+     "lines": [
+      {
+       "t": "A circle, round and round,",
+       "pic": "⚪",
+       "act": "draw circle"
+      },
+      {
+       "t": "A square has four sides,",
+       "pic": "🟥"
+      },
+      {
+       "t": "A triangle has three!",
+       "pic": "🔺",
+       "act": "three fingers"
+      }
+     ],
+     "echo": true,
+     "repeat": 2
+    },
+    {
+     "id": "s-circle",
+     "kind": "listen-tap",
+     "prompt": "Tap circle.",
+     "ar": "ابحثا بعدها عن شيء دائري في البيت.",
+     "say": "Circle! Tap the circle.",
+     "word": "circle",
+     "options": [
+      "🔺",
+      "⚪",
+      "🟦"
+     ],
+     "words": [
+      "triangle",
+      "circle",
+      "square"
+     ],
+     "correct": 1
+    },
+    {
+     "id": "s-tri",
+     "kind": "listen-tap",
+     "prompt": "Tap triangle.",
+     "ar": "عدّا الأضلاع معًا: one, two, three.",
+     "say": "Triangle! Where is the triangle?",
+     "word": "triangle",
+     "options": [
+      "🔺",
+      "🟥",
+      "⚪"
+     ],
+     "words": [
+      "triangle",
+      "square",
+      "circle"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "s-pop",
+     "kind": "pop",
+     "prompt": "Pop the balloons!",
+     "ar": "تسمع اسم الشكل وتفقع البالونة.",
+     "say": "Listen and pop the shape!",
+     "rounds": [
+      {
+       "say": "Pop the circle!",
+       "correct": 2,
+       "balloons": [
+        {
+         "c": "#38bdf8",
+         "e": "🔺",
+         "w": "triangle"
+        },
+        {
+         "c": "#facc15",
+         "e": "🟥",
+         "w": "square"
+        },
+        {
+         "c": "#fb923c",
+         "e": "⚪",
+         "w": "circle"
+        }
+       ]
+      },
+      {
+       "say": "Pop the square!",
+       "correct": 0,
+       "balloons": [
+        {
+         "c": "#38bdf8",
+         "e": "🟥",
+         "w": "square"
+        },
+        {
+         "c": "#facc15",
+         "e": "⭐",
+         "w": "star"
+        },
+        {
+         "c": "#fb923c",
+         "e": "🔺",
+         "w": "triangle"
+        }
+       ]
+      },
+      {
+       "say": "Pop the star!",
+       "correct": 1,
+       "balloons": [
+        {
+         "c": "#fb923c",
+         "e": "⚪",
+         "w": "circle"
+        },
+        {
+         "c": "#ef4444",
+         "e": "⭐",
+         "w": "star"
+        },
+        {
+         "c": "#22c55e",
+         "e": "🟥",
+         "w": "square"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s-find",
+     "kind": "do-it",
+     "prompt": "Find a circle at home!",
+     "ar": "دعها تبحث عن صحن أو ساعة أو كرة.",
+     "say": "Find something round. A circle!",
+     "pic": "⚪",
+     "wait": 12
+    }
+   ]
+  },
+  {
+   "id": "noura-food-1",
+   "icon": "🍎",
+   "en": "Yummy food",
+   "ar": "الأكل",
+   "subject": "kg-english",
+   "title": "الأكل",
+   "steps": [
+    {
+     "id": "f-chant",
+     "kind": "chant",
+     "prompt": "Food song",
+     "ar": "تظاهرا بالأكل مع كل كلمة.",
+     "say": "Let's say it together!",
+     "lines": [
+      {
+       "t": "I like apples,",
+       "pic": "🍎",
+       "act": "eat"
+      },
+      {
+       "t": "I like bread,",
+       "pic": "🍞",
+       "act": "eat"
+      },
+      {
+       "t": "I like milk, yum yum!",
+       "pic": "🥛",
+       "act": "rub tummy"
+      }
+     ],
+     "echo": true,
+     "repeat": 2
+    },
+    {
+     "id": "f-banana",
+     "kind": "listen-tap",
+     "prompt": "Tap banana.",
+     "ar": "اسألها: تحبين الموز؟",
+     "say": "Banana! Tap the banana.",
+     "word": "banana",
+     "options": [
+      "🍌",
+      "🍎",
+      "🍇"
+     ],
+     "words": [
+      "banana",
+      "apple",
+      "grapes"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "f-milk",
+     "kind": "listen-tap",
+     "prompt": "Tap milk.",
+     "ar": "milk = حليب.",
+     "say": "Milk! Where is the milk?",
+     "word": "milk",
+     "options": [
+      "🍞",
+      "🥛",
+      "🧃"
+     ],
+     "words": [
+      "bread",
+      "milk",
+      "juice"
+     ],
+     "correct": 1
+    },
+    {
+     "id": "f-mem",
+     "kind": "memory",
+     "prompt": "Find the pairs!",
+     "ar": "العبا بالدور وقولا اسم كل بطاقة بالإنجليزي.",
+     "say": "Find two the same!",
+     "pairs": [
+      [
+       "🍎",
+       "🍎"
+      ],
+      [
+       "🍌",
+       "🍌"
+      ],
+      [
+       "🍞",
+       "🍞"
+      ]
+     ],
+     "words": {
+      "🍎": "apple",
+      "🍌": "banana",
+      "🍞": "bread"
+     }
+    },
+    {
+     "id": "f-say",
+     "kind": "say-it",
+     "prompt": "Say: apple",
+     "ar": "امسك تفاحة حقيقية إن وجدت.",
+     "say": "Apple! Now you say: apple!",
+     "word": "apple",
+     "pic": "🍎",
+     "accept": [
+      "apple",
+      "apel",
+      "abble",
+      "ابل",
+      "آبل"
+     ],
+     "tries": 2
+    }
+   ]
+  },
+  {
+   "id": "noura-family-1",
+   "icon": "👨‍👩‍👧",
+   "en": "My family",
+   "ar": "عائلتي",
+   "subject": "kg-english",
+   "title": "عائلتي",
+   "steps": [
+    {
+     "id": "m-chant",
+     "kind": "chant",
+     "prompt": "Family song",
+     "ar": "أشيري إلى كل فرد في البيت مع الكلمة.",
+     "say": "Let's say it together!",
+     "lines": [
+      {
+       "t": "This is Mama,",
+       "pic": "👩",
+       "act": "point"
+      },
+      {
+       "t": "This is Baba,",
+       "pic": "👨",
+       "act": "point"
+      },
+      {
+       "t": "I love my family!",
+       "pic": "❤️",
+       "act": "hug"
+      }
+     ],
+     "echo": true,
+     "repeat": 2
+    },
+    {
+     "id": "m-baby",
+     "kind": "listen-tap",
+     "prompt": "Tap baby.",
+     "ar": "baby مثل أخوها الصغير.",
+     "say": "Baby! Tap the baby.",
+     "word": "baby",
+     "options": [
+      "👵",
+      "👶",
+      "👨"
+     ],
+     "words": [
+      "grandma",
+      "baby",
+      "dad"
+     ],
+     "correct": 1
+    },
+    {
+     "id": "m-sister",
+     "kind": "listen-tap",
+     "prompt": "Tap sister.",
+     "ar": "sister = أخت.",
+     "say": "Sister! Where is the sister?",
+     "word": "sister",
+     "options": [
+      "👧",
+      "👴",
+      "👶"
+     ],
+     "words": [
+      "sister",
+      "grandpa",
+      "baby"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "m-hug",
+     "kind": "do-it",
+     "prompt": "Give Mama a hug!",
+     "ar": "خلها تروح تضم ماما وتقول: I love you, Mama.",
+     "say": "Go! Hug Mama and say: I love you!",
+     "pic": "🤗",
+     "wait": 12
+    },
+    {
+     "id": "m-say",
+     "kind": "say-it",
+     "prompt": "Say: Mama",
+     "ar": "ابتسمي لها وانتظري.",
+     "say": "Who is this? Say: Mama!",
+     "word": "Mama",
+     "pic": "👩",
+     "accept": [
+      "mama",
+      "mum",
+      "mom",
+      "ماما"
+     ],
+     "tries": 2
+    }
+   ]
+  }
+ ]
+}
