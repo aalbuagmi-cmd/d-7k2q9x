@@ -1,1 +1,1 @@
-window.GATE_HASH='pending';
+window.GATE_HASH='4103f0a4e707b1c7bebbc42809ab0ace8dd3f56d844d7903bfe9f95a2ccc6972';
