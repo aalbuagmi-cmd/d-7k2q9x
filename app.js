@@ -315,6 +315,7 @@ function render(){setTimeout(micPill,0);
   if(!D)return;const h=location.hash.slice(1);
   if(h==='parent'){P=null;micOff();return renderParent()}
   if(h==='diag'){P=null;micOff();return renderDiag()}
+  if(window.SP&&SP.route(h)){P=null;if(typeof K!=='undefined')K=null;return SP.renderExtra(h)}
   if(window.FP&&FP.route(h)){P=null;if(typeof K!=='undefined')K=null;return FP.renderExtra(h)}
   if(typeof toddlerRoute==='function'&&toddlerRoute(h)){P=null;if(typeof K!=='undefined')K=null;return toddlerRender(h)}
   if(typeof kidRoute==='function'&&kidRoute(h)){P=null;
@@ -981,6 +982,7 @@ function renderFamily(){
   app.innerHTML=`<section class="band top"><div class="wrap">
    <div class="hello"><span class="owl">${OWL}</span><div><h1>مين يتعلم اليوم؟</h1><p>بيت العائلة للتعلّم واللعب: كل واحد له عالمه الممتع.</p></div></div>
    ${window.FP?FP.homeStripHtml():''}
+   ${window.SP?SP.jarHtml():''}
    <div class="famgrid">
     ${card('baby','🧸','عالم '+esc(bn),'ألعاب تفاعلية بالإنجليزي والعربي + حديقة حية'+stOf('baby'),'#4f25b8','#9b5de5')}
     ${card('noura','🎈','نورة','ألعاب إنجليزي للروضة + ألبوم ملصقات'+stOf('noura'),'#ff6fae','#ffb03b')}
