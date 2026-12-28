@@ -1195,6 +1195,501 @@
      "tries": 2
     }
    ]
+  },
+  {
+   "id": "noura-seasons-1",
+   "en": "Seasons",
+   "ar": "الفصول الأربعة",
+   "icon": "☀️",
+   "steps": [
+    {
+     "kind": "chant",
+     "say": "Let's sing the seasons!",
+     "ar": "غني معها الفصول.",
+     "repeat": 1,
+     "echo": true,
+     "lines": [
+      {
+       "pic": "☀️",
+       "t": "Hot sunny summer!",
+       "act": "Fan your face"
+      },
+      {
+       "pic": "🍂",
+       "t": "Windy autumn leaves!",
+       "act": "Wiggle fingers down"
+      },
+      {
+       "pic": "❄️",
+       "t": "Cold snowy winter!",
+       "act": "Hug yourself brrr"
+      },
+      {
+       "pic": "🌸",
+       "t": "Flowery spring!",
+       "act": "Smell a flower"
+      }
+     ]
+    },
+    {
+     "kind": "listen-tap",
+     "word": "winter",
+     "say": "Tap winter! Brrr, snow!",
+     "options": [
+      "☀️",
+      "❄️",
+      "🌸"
+     ],
+     "words": [
+      "summer",
+      "winter",
+      "spring"
+     ],
+     "correct": 1
+    },
+    {
+     "kind": "listen-tap",
+     "word": "spring",
+     "say": "Tap spring! Look at the flowers!",
+     "options": [
+      "🍂",
+      "❄️",
+      "🌸"
+     ],
+     "words": [
+      "autumn",
+      "winter",
+      "spring"
+     ],
+     "correct": 2
+    },
+    {
+     "kind": "sort",
+     "say": "Sort hot and cold!",
+     "ar": "تفرز نورة بين الحار والبارد.",
+     "bins": [
+      {
+       "id": "hot",
+       "em": "☀️",
+       "en": "Hot"
+      },
+      {
+       "id": "cold",
+       "em": "❄️",
+       "en": "Cold"
+      }
+     ],
+     "items": [
+      {
+       "em": "🍦",
+       "en": "ice cream",
+       "bin": "cold"
+      },
+      {
+       "em": "🔥",
+       "en": "fire",
+       "bin": "hot"
+      },
+      {
+       "em": "⛄",
+       "en": "snowman",
+       "bin": "cold"
+      },
+      {
+       "em": "☀️",
+       "en": "sun",
+       "bin": "hot"
+      }
+     ]
+    },
+    {
+     "kind": "say-it",
+     "pic": "🌈",
+     "word": "rainbow",
+     "say": "Say rainbow!",
+     "accept": [
+      "rainbow"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "noura-instruments-1",
+   "en": "Music",
+   "ar": "الموسيقى",
+   "icon": "🎸",
+   "steps": [
+    {
+     "kind": "chant",
+     "say": "Let's play music!",
+     "repeat": 1,
+     "echo": true,
+     "lines": [
+      {
+       "pic": "🥁",
+       "t": "Boom boom drum!",
+       "act": "Tap your knees"
+      },
+      {
+       "pic": "🎹",
+       "t": "Plink plonk piano!",
+       "act": "Move your fingers"
+      },
+      {
+       "pic": "🎸",
+       "t": "Strum the guitar!",
+       "act": "Play air guitar"
+      }
+     ]
+    },
+    {
+     "kind": "listen-tap",
+     "word": "drum",
+     "say": "Find the drum!",
+     "options": [
+      "🥁",
+      "🎹",
+      "🎸"
+     ],
+     "words": [
+      "drum",
+      "piano",
+      "guitar"
+     ],
+     "correct": 0
+    },
+    {
+     "kind": "pop",
+     "say": "Pop the music balloon!",
+     "rounds": [
+      {
+       "say": "Pop the guitar!",
+       "correct": 1,
+       "balloons": [
+        {
+         "e": "🥁",
+         "w": "drum",
+         "c": "#ff6b6b"
+        },
+        {
+         "e": "🎸",
+         "w": "guitar",
+         "c": "#4dabf7"
+        },
+        {
+         "e": "🔔",
+         "w": "bell",
+         "c": "#ffd43b"
+        }
+       ]
+      },
+      {
+       "say": "Pop the bell!",
+       "correct": 2,
+       "balloons": [
+        {
+         "e": "🎹",
+         "w": "piano",
+         "c": "#9775fa"
+        },
+        {
+         "e": "🥁",
+         "w": "drum",
+         "c": "#51cf66"
+        },
+        {
+         "e": "🔔",
+         "w": "bell",
+         "c": "#ff922b"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "say-it",
+     "pic": "🎵",
+     "word": "music",
+     "say": "Say music!",
+     "accept": [
+      "music"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "noura-opposites-1",
+   "en": "Opposites",
+   "ar": "المتضادات",
+   "icon": "🐘",
+   "steps": [
+    {
+     "kind": "chant",
+     "say": "Big and small!",
+     "repeat": 1,
+     "echo": true,
+     "lines": [
+      {
+       "pic": "🐘",
+       "t": "Big elephant!",
+       "act": "Stretch arms wide"
+      },
+      {
+       "pic": "🐜",
+       "t": "Small ant!",
+       "act": "Pinch fingers tiny"
+      },
+      {
+       "pic": "🐇",
+       "t": "Fast rabbit!",
+       "act": "Run in place"
+      },
+      {
+       "pic": "🐢",
+       "t": "Slow turtle!",
+       "act": "Move very slowly"
+      }
+     ]
+    },
+    {
+     "kind": "sort",
+     "say": "Sort big and small!",
+     "ar": "تفرز نورة بين الكبير والصغير.",
+     "bins": [
+      {
+       "id": "big",
+       "em": "🐘",
+       "en": "Big"
+      },
+      {
+       "id": "small",
+       "em": "🐜",
+       "en": "Small"
+      }
+     ],
+     "items": [
+      {
+       "em": "🐋",
+       "en": "whale",
+       "bin": "big"
+      },
+      {
+       "em": "🐝",
+       "en": "bee",
+       "bin": "small"
+      },
+      {
+       "em": "🚌",
+       "en": "bus",
+       "bin": "big"
+      },
+      {
+       "em": "🍓",
+       "en": "berry",
+       "bin": "small"
+      }
+     ]
+    },
+    {
+     "kind": "sequence",
+     "say": "What comes next in the pattern?",
+     "ar": "تختار نورة ما يكمل النمط.",
+     "seq": [
+      "🔴",
+      "🔵",
+      "🔴",
+      "🔵"
+     ],
+     "options": [
+      "🔴",
+      "🟢",
+      "🟡"
+     ],
+     "words": [
+      "red",
+      "green",
+      "yellow"
+     ],
+     "correct": 0
+    },
+    {
+     "kind": "do-it",
+     "pic": "🐇",
+     "prompt": "Jump fast like a rabbit!",
+     "say": "Jump fast like a rabbit!",
+     "wait": 6
+    }
+   ]
+  },
+  {
+   "id": "noura-feelings-1",
+   "en": "Feelings",
+   "ar": "المشاعر",
+   "icon": "😊",
+   "steps": [
+    {
+     "kind": "chant",
+     "say": "Show your face!",
+     "repeat": 1,
+     "echo": true,
+     "lines": [
+      {
+       "pic": "😊",
+       "t": "I am happy!",
+       "act": "Big smile"
+      },
+      {
+       "pic": "😢",
+       "t": "I am sad.",
+       "act": "Pout face"
+      },
+      {
+       "pic": "😮",
+       "t": "I am surprised!",
+       "act": "Open mouth wide"
+      },
+      {
+       "pic": "😴",
+       "t": "I am sleepy.",
+       "act": "Big yawn"
+      }
+     ]
+    },
+    {
+     "kind": "listen-tap",
+     "word": "happy",
+     "say": "Find happy!",
+     "options": [
+      "😢",
+      "😊",
+      "😴"
+     ],
+     "words": [
+      "sad",
+      "happy",
+      "sleepy"
+     ],
+     "correct": 1
+    },
+    {
+     "kind": "listen-tap",
+     "word": "sleepy",
+     "say": "Find sleepy!",
+     "options": [
+      "😮",
+      "😊",
+      "😴"
+     ],
+     "words": [
+      "surprised",
+      "happy",
+      "sleepy"
+     ],
+     "correct": 2
+    },
+    {
+     "kind": "memory",
+     "say": "Match the feeling faces!",
+     "pairs": [
+      [
+       "😊",
+       "😊"
+      ],
+      [
+       "😮",
+       "😮"
+      ],
+      [
+       "😴",
+       "😴"
+      ]
+     ],
+     "words": {
+      "😊": "happy",
+      "😮": "surprised",
+      "😴": "sleepy"
+     }
+    },
+    {
+     "kind": "say-it",
+     "pic": "😊",
+     "word": "I'm happy",
+     "say": "Say I'm happy!",
+     "accept": [
+      "happy",
+      "i'm happy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "noura-actions-1",
+   "en": "Let's Move!",
+   "ar": "الأفعال والحركة",
+   "icon": "🏃‍♀️",
+   "steps": [
+    {
+     "kind": "do-it",
+     "pic": "👏",
+     "prompt": "Clap your hands!",
+     "say": "Clap your hands three times!",
+     "wait": 6
+    },
+    {
+     "kind": "do-it",
+     "pic": "🦘",
+     "prompt": "Jump up high!",
+     "say": "Jump up high!",
+     "wait": 6
+    },
+    {
+     "kind": "sequence",
+     "say": "Complete the star pattern!",
+     "ar": "أكملي النمط!",
+     "seq": [
+      "⭐",
+      "🌙",
+      "⭐",
+      "🌙"
+     ],
+     "options": [
+      "☀️",
+      "⭐",
+      "☁️"
+     ],
+     "words": [
+      "sun",
+      "star",
+      "cloud"
+     ],
+     "correct": 1
+    },
+    {
+     "kind": "listen-tap",
+     "word": "swim",
+     "say": "Find swim!",
+     "options": [
+      "🏊",
+      "🚴",
+      "🎨"
+     ],
+     "words": [
+      "swim",
+      "ride",
+      "paint"
+     ],
+     "correct": 0
+    },
+    {
+     "kind": "say-it",
+     "pic": "🌟",
+     "word": "jump",
+     "say": "Say jump!",
+     "accept": [
+      "jump"
+     ]
+    }
+   ]
   }
  ]
 }

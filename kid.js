@@ -23,7 +23,10 @@ function kidHome(){
   app.innerHTML=`<section class="kidtop"><div class="wrap">
     <a class="back light" href="#">→ البيت</a>
     <div class="khello"><span class="owl bob">${OWL}</span><div><h1 dir="ltr">Hello, Noura! 👋</h1><p>عالم نورة: نلعب ونتعلم إنجليزي</p></div></div>
-    ${nx?`<a class="kplay" dir="ltr" href="#k-${esc(nx.id)}"><span>▶</span> Let's play!</a>`:''}
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      ${nx?`<a class="kplay" dir="ltr" href="#k-${esc(nx.id)}"><span>▶</span> Let's play!</a>`:''}
+      <a class="kplay" style="background:linear-gradient(135deg,#7950f2,#ae3ec9)" href="#k-stickers">✨ ألبوم الملصقات</a>
+    </div>
   </div><div class="clouds"></div></section>
   <section class="band"><div class="wrap"><div class="path">${typeof genKid==='function'?`<a class="stone gen" href="#k-gen"><span class="em">🎲</span><b dir="ltr">New game</b><small>لعبة جديدة كل مرة</small></a>`:''}${KACTS.map((a,i)=>`<a class="stone${done(a.id)?' done':''}${nx&&nx.id===a.id?' next':''}" href="#k-${esc(a.id)}" style="--d:${i*0.08}s"><span class="em">${esc(a.icon||'⭐')}</span><b dir="ltr">${esc(a.en||'')}</b><small>${esc(a.ar||a.title)}</small>${done(a.id)?'<i>✓</i>':''}</a>`).join('')}</div>
   <p class="foot min">لبابا: كل لعبة ٣–٥ دقائق. اجلس معها، وتحت كل لعبة سطر صغير يقول لك وش تسوي.</p></div></section>`;
@@ -66,6 +69,11 @@ function kidArea(st){
   if(k==='trace')return `<div class="ktrace"><canvas id="kcv" width="420" height="420"></canvas><span class="tpic">${esc(st.pic)}</span></div><div class="krow"><button class="kok" data-k="clear">🧽</button><button class="kok go" data-k="traced">✓</button></div>`;
   if(k==='memory'){const cards=shuffle(st.pairs.flat());K.cards=cards;return `<div class="kmem">${cards.map((c,j)=>`<button class="kcard" data-k="flip" data-j="${j}"><span>${esc(c)}</span></button>`).join('')}</div>`}
   if(k==='pop')return `<div class="ksky" id="sky"></div>`;
+  if(k==='sort'){K.sortItems=shuffle(st.items.slice());K.sortI=0;const it=K.sortItems[0];
+    return `<div class="ksort-top"><div class="ksort-item" id="ksort-it"><span>${esc(it.em)}</span><b dir="ltr">${esc(it.en)}</b></div></div>
+    <div class="krow">${st.bins.map(b=>`<button class="kok big" data-k="sbin" data-bin="${esc(b.id)}"><span>${esc(b.em)}</span> <span dir="ltr">${esc(b.en)}</span></button>`).join('')}</div>`;}
+  if(k==='sequence')return `<div class="kseq-row">${st.seq.map(s=>`<span class="kseq-box">${esc(s)}</span>`).join('')}<span class="kseq-box q">؟</span></div>
+    <div class="kpics n${st.options.length}">${st.options.map((o,j)=>`<button class="kpic" data-k="seq" data-j="${j}"><span>${esc(o)}</span></button>`).join('')}</div>`;
   return '';
 }
 function kidBind(st){
@@ -85,8 +93,9 @@ function kidNext(){
 }
 function kidEnd(){
   sfx('win');confetti(140);
-  app.innerHTML=`<div class="kpl"><div class="kstage"><div class="kend"><span class="owl bob">${OWL}</span><h1 dir="ltr">Bye-bye, Noura! 👋</h1><p>لعبتِ وتعلّمتِ! 💖</p>
-   <div class="krow"><a class="kok" href="#noura">🏠</a>${(()=>{const n=KACTS.find(x=>!(results[x.id]||{}).done&&x.id!==K.a.id);return n?`<a class="kok go" href="#k-${esc(n.id)}">▶ ${esc(n.icon||'')}</a>`:''})()}</div></div></div></div>`;
+  if(window.FP&&FP.progress)FP.progress.addStars('noura',1,K&&K.a?K.a.id:'play');
+  app.innerHTML=`<div class="kpl"><div class="kstage"><div class="kend"><span class="owl bob">${OWL}</span><h1 dir="ltr">Bye-bye, Noura! 👋</h1><p>لعبتِ وتعلّمتِ! 💖 أُضيفت نجمة لألبوم ملصقاتكِ!</p>
+   <div class="krow"><a class="kok" href="#noura">🏠</a><a class="kok" href="#k-stickers">✨</a>${(()=>{const n=KACTS.find(x=>!(results[x.id]||{}).done&&x.id!==K.a.id);return n?`<a class="kok go" href="#k-${esc(n.id)}">▶ ${esc(n.icon||'')}</a>`:''})()}</div></div></div></div>`;
   kspeak('You played so well today! Bye-bye, Noura!');
 }
 /* --- chant: say each line, pause for her echo --- */
@@ -170,5 +179,17 @@ app.addEventListener('click',e=>{
   if(k==='pop'){const r=K.popRound(),j=+t.dataset.j;
     if(j===r.correct){t.classList.add('popped');sfx('ok');burst('💥');kspeak(cap(r.balloons[j].w)+'!');document.querySelectorAll('.ball').forEach(b=>b.disabled=true);K.popNext()}
     else{t.classList.add('no');setTimeout(()=>t.classList.remove('no'),500);kspeak("That's "+r.balloons[j].w+'. '+r.say)}return}
+  if(k==='sbin'){const it=K.sortItems[K.sortI];if(!it)return;
+    if(t.dataset.bin===it.bin){sfx('ok');burst('⭐');K.sortI++;
+      if(K.sortI>=K.sortItems.length)return kidWin('Great sorting, Noura!',true);
+      const nx=K.sortItems[K.sortI],box=document.getElementById('ksort-it');
+      if(box)box.innerHTML=`<span>${esc(nx.em)}</span><b dir="ltr">${esc(nx.en)}</b>`;
+      kspeak(cap(nx.en)+'!');}
+    else{t.classList.add('no');setTimeout(()=>t.classList.remove('no'),500);kspeak('Try the other one!')}return}
+  if(k==='seq'){const j=+t.dataset.j;
+    if(j===st.correct){t.classList.add('yes');return kidWin(cap(st.words[j])+'! '+fresh('kp',KPRAISE))}
+    K.miss++;t.classList.add('no');setTimeout(()=>t.classList.remove('no'),600);
+    kspeak('Look at the pattern and try again!');
+    if(K.miss>=2){const c=document.querySelector(`.kpic[data-j="${st.correct}"]`);if(c)c.classList.add('glow')}return}
 });
 const cap=s=>String(s||'').charAt(0).toUpperCase()+String(s||'').slice(1);
