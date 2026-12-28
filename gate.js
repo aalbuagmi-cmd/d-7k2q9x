@@ -1,7 +1,7 @@
 /* Light lock for the public copy: the page opens only with the family's code (typed once, or carried in the link as ?k=CODE).
    GATE_HASH in config.js is the SHA-256 of the code. This keeps strangers and search engines out; it is not strong security. */
 (function(){
-  var FILES=['boot.js','app.js','kid.js','gen.js','photo.js','https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js','study.js'];
+  var FILES=['boot.js','family-plus.js','app.js','kid.js','toddler.js','gen.js','photo.js','https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js','study.js'];
   function load(i){if(i>=FILES.length)return;var s=document.createElement('script');s.src=FILES[i];s.onload=s.onerror=function(){load(i+1)};document.body.appendChild(s)}
   function sha(t){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
   var norm=function(c){return String(c||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/\s+/g,'').toLowerCase()};

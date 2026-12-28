@@ -315,6 +315,8 @@ function render(){setTimeout(micPill,0);
   if(!D)return;const h=location.hash.slice(1);
   if(h==='parent'){P=null;micOff();return renderParent()}
   if(h==='diag'){P=null;micOff();return renderDiag()}
+  if(window.FP&&FP.route(h)){P=null;if(typeof K!=='undefined')K=null;return FP.renderExtra(h)}
+  if(typeof toddlerRoute==='function'&&toddlerRoute(h)){P=null;if(typeof K!=='undefined')K=null;return toddlerRender(h)}
   if(typeof kidRoute==='function'&&kidRoute(h)){P=null;
     if(h!=='noura'&&mode==='wait'){app.innerHTML='<section class="band"><div class="wrap"><p>…Loading</p></div></section>';return}
     if(K&&K.a&&h==='k-'+K.a.id)return;
@@ -969,20 +971,23 @@ Promise.all([fetch('data.json').then(r=>r.json()),fetch('activities.json').then(
 /* ===== family home, Mama's English corner, baby corner ===== */
 function famStat(list){const d=list.filter(a=>R(a.id).done).length;return list.length?arD(d)+' من '+arD(list.length):''}
 function renderFamily(){
-  const W=WACTS(),M=ACTS.filter(a=>a.who==='mama'),bn=(learners.baby&&learners.baby.name)||'الصغير';
+  const W=WACTS(),M=ACTS.filter(a=>a.who==='mama'),bn=(learners.baby&&learners.baby.name)||lsGet('baby-name')||'الصغير';
+  const stOf=k=>window.FP&&FP.progress&&FP.progress.get(k).stars?` · ⭐ ${arD(FP.progress.get(k).stars)}`:'';
   const card=(h,em,name,sm,c1,c2)=>`<a class="fam" href="#${h}" style="--c1:${c1};--c2:${c2}"><span class="em">${em}</span><span><b>${name}</b><small>${sm}</small></span><span class="go">▶</span></a>`;
   app.innerHTML=`<section class="band top"><div class="wrap">
-   <div class="hello"><span class="owl">${OWL}</span><div><h1>مين يتعلم اليوم؟</h1><p>بيت العائلة للتعلّم: كل واحد له ركنه.</p></div></div>
+   <div class="hello"><span class="owl">${OWL}</span><div><h1>مين يتعلم اليوم؟</h1><p>بيت العائلة للتعلّم واللعب: كل واحد له عالمه الممتع.</p></div></div>
+   ${window.FP?FP.homeStripHtml():''}
    <div class="famgrid">
-    ${card('wadha','📚','وضحى','الصف السادس<br>أنهت '+famStat(W)+' أنشطة','#6b4ce6','#9b7bff')}
-    ${card('noura','🎈','نورة','ألعاب إنجليزي للروضة','#ff6fae','#ffb03b')}
-    ${card('mama','☕','ماما','إنجليزي خطوة بخطوة<br>أنهت '+famStat(M.filter(a=>a.id!=='mama-level'))+' وحدات','#c2185b','#f06292')}
-    ${card('talent','🌟','مختبر المواهب','تحديات يومية نكتشف بها ما نحب','#ef6c00','#ffb300')}
-    ${card('quran','📖','القرآن والسنة','نحفظ ونفهم معًا كعائلة','#1b5e20','#43a047')}
-    ${card('baby','👶','ركن '+esc(bn),'أفكار يومية للعب والكلام معه','#0f9d8a','#5fd3c1')}
+    ${card('baby','🧸','عالم '+esc(bn),'ألعاب تفاعلية بالإنجليزي والعربي + حديقة حية'+stOf('baby'),'#4f25b8','#9b5de5')}
+    ${card('noura','🎈','نورة','ألعاب إنجليزي للروضة + ألبوم ملصقات'+stOf('noura'),'#ff6fae','#ffb03b')}
+    ${card('wadha','📚','وضحى','الصف السادس · كل المواد<br>أنهت '+famStat(W)+' أنشطة'+stOf('wadha'),'#6b4ce6','#9b7bff')}
+    ${card('mama','☕','ماما','إنجليزي + بطاقات ذكية وحوارات<br>أنهت '+famStat(M.filter(a=>a.id!=='mama-level'))+' وحدات'+stOf('mama'),'#c2185b','#f06292')}
+    ${card('quran','📖','القرآن والسنة','١٠ سور + مراجعة الحفظ + أذكار بعدّاد'+stOf('quran'),'#1b5e20','#43a047')}
+    ${card('talent','🌟','مختبر المواهب','تحديات متجددة وخريطة ميول العائلة','#ef6c00','#ffb300')}
    </div>
    <p class="min" style="margin-top:14px">قولوا اسم الركن بصوتكم، أو اضغطوا على البطاقة.</p></div></section>
   <section class="band"><div class="wrap"><p class="foot"><a href="#parent">ركن بابا 🔒</a> · <a href="#diag">فحص الجهاز</a></p></div></section>`;
+  if(window.FP)FP.bindHomeStrip();
 }
 function mamaPlan(){
   const lv=act('mama-level'),r=lv&&R('mama-level');if(!r||!r.done)return null;
@@ -993,8 +998,12 @@ function renderMama(){
   const si=start?U.findIndex(a=>a.id===start):0,nx=U.slice(si).find(a=>!R(a.id).done)||U.find(a=>!R(a.id).done);
   app.innerHTML=`<section class="band top mama"><div class="wrap"><a class="back" href="#">→ البيت</a>
    <div class="hello"><span class="owl">${OWL}</span><div><h1>أهلًا ماما! ☕</h1><p>عشر دقائق في اليوم تكفي. كل وحدة عن موقف من حياتكِ اليومية، والمعلّمة معكِ بالعربي.</p></div></div>
+   <div class="pick2" style="margin-bottom:14px">
+    <a class="pk" href="#m-cards" style="--c:#ad1457"><span class="ic">🃏</span><span class="tx"><small>مراجعة ذكية</small><b>بطاقات الكلمات (Flashcards)</b><small>تتكيّف مع مستواكِ وتكرر ما تحتاجينه</small></span><span class="btn">ابدئي</span></a>
+    <a class="pk" href="#m-phrases" style="--c:#d81b60"><span class="ic">💬</span><span class="tx"><small>مواقف حقيقية</small><b>عبارات يومية وحوارات</b><small>المقهى، العيادة، المدرسة، المطار بالنطق</small></span><span class="btn">جرّبي</span></a>
+   </div>
    ${mode==='wait'?'<div class="today"><div><b>لحظة…</b></div></div>':!lvDone?`<h2 class="pickh">من وين نبدأ؟</h2><div class="pick2"><a class="pk" href="#a-mama-level" style="--c:#c2185b"><span class="ic">🧭</span><span class="tx"><small>اختبار قصير</small><b>نختار لكِ البداية</b><small>٩ أسئلة سهلة · نحو ٥ دقائق</small></span><span class="btn">ابدئي</span></a><a class="pk" href="#a-mama-u0" style="--c:#f06292"><span class="ic">🌱</span><span class="tx"><small>الوحدة ٠</small><b>أبدأ من الصفر</b><small>الحروف والأرقام والتحيات</small></span><span class="btn">ابدئي</span></a></div>`
-   :nx?`<h2 class="pickh">درس اليوم</h2><div class="pick2">${pickCard(nx)}</div>`:`<div class="today"><div><b>أنهيتِ كل الوحدات! 🌟</b><small>وحدات جديدة قريبًا.</small></div></div>`}
+   :nx?`<h2 class="pickh">درس اليوم</h2><div class="pick2">${pickCard(nx)}</div>`:`<div class="today"><div><b>أنهيتِ كل الوحدات! 🌟</b><small>استمتعي بالبطاقات الذكية والحوارات اليومية.</small></div></div>`}
   </div></section>
   <section class="band"><div class="wrap"><h2>وحداتي</h2>
    <div class="acts">${U.map((a,i)=>{const[t,c]=stat(a);return `<a class="ac${c?' done':''}" style="--c:#c2185b" href="#a-${esc(a.id)}"><span class="ic" dir="ltr">${i}</span><span><b dir="ltr" style="display:block;text-align:right">${esc(a.title)}</b><small>${esc(a.sub)} · نحو ${arD(a.minutes)} دقائق</small></span><span class="pill ${c}">${start===a.id&&!R(a.id).done?'ابدئي هنا':t}</span></a>`}).join('')}</div>
@@ -1028,9 +1037,13 @@ function renderQuran(){
   if(!QURAN){app.innerHTML='<section class="band"><div class="wrap"><p>لحظة…</p></div></section>';return}
   const o=qget(),cnt=id=>FAM.filter(([k])=>(o[id]||{})[k]).length;
   app.innerHTML=`<section class="band top quran"><div class="wrap"><a class="back" href="#">→ البيت</a>
-   <div class="hello"><span class="owl">${OWL}</span><div><h1>القرآن والسنة 📖</h1><p>نحفظ سورة، ونفهم معناها، ونعيش حديثًا كل أسبوع، كعائلة.</p></div></div>
+   <div class="hello"><span class="owl">${OWL}</span><div><h1>القرآن والسنة 📖</h1><p>نحفظ سورة، ونفهم معناها، ونقرأ أذكار الصباح والمساء والنوم كعائلة.</p></div></div>
+   <div class="pick2" style="margin-bottom:14px">
+    <a class="pk" href="#q-adhkar" style="--c:#1b5e20"><span class="ic">☀️</span><span class="tx"><small>عدّاد تفاعلي</small><b>أذكار الصباح والمساء</b><small>اضغط على كل ذكر لاحتساب التكرار</small></span><span class="btn">ابدأ</span></a>
+    <a class="pk" href="#q-adhkar-sleep" style="--c:#283593"><span class="ic">🌙</span><span class="tx"><small>قبل النوم</small><b>أذكار النوم الهادئة</b><small>مع المعوذات والتسبيح</small></span><span class="btn">اقرأ</span></a>
+   </div>
    <p class="tip">${esc(QURAN.note)}</p>
-   <h2 class="pickh">السور</h2><div class="famgrid">${QURAN.surahs.map(s=>`<a class="fam" href="#q-${s.id}" style="--c1:#1b5e20;--c2:#43a047"><span class="em">📗</span><span><b>${esc(s.name)}</b><small>${arD(s.ayat.length)} آيات · حفظها ${arD(cnt(s.id))} من ${arD(FAM.length)}</small></span><span class="go">▶</span></a>`).join('')}</div>
+   <h2 class="pickh">السور (${arD(QURAN.surahs.length)} سور)</h2><div class="famgrid">${QURAN.surahs.map(s=>`<a class="fam" href="#q-${s.id}" style="--c1:#1b5e20;--c2:#43a047"><span class="em">📗</span><span><b>${esc(s.name)}</b><small>${arD(s.ayat.length)} آيات · حفظها ${arD(cnt(s.id))} من ${arD(FAM.length)}</small></span><span class="go">▶</span></a>`).join('')}</div>
   </div></section>
   <section class="band"><div class="wrap"><h2>حديث الأسبوع</h2>
    ${QURAN.hadith.map((h,i)=>`<div class="hadith${i===Math.floor(Date.now()/6048e5)%QURAN.hadith.length?' now':''}"><p class="ht">${esc(h.text)}</p><p class="min">المصدر: <a href="${esc(h.src)}" target="_blank" rel="noopener">${esc(h.book)}</a></p><p class="do">${esc(h.do)}</p><div class="min">مَن حفظه:</div>${qticks(h.id)}</div>`).join('')}
@@ -1039,23 +1052,33 @@ function renderQuran(){
 }
 function renderSurah(id){
   const s=QURAN&&QURAN.surahs.find(x=>x.id===id);if(!s)return renderQuran();
-  app.innerHTML=`<section class="band top quran"><div class="wrap"><a class="back" href="#quran">→ القرآن والسنة</a>
-   <h1 style="margin-top:10px">${esc(s.name)}</h1>
-   <div class="mushaf">${s.ayat.map((a,i)=>`<div class="ayah"><p class="at">${esc(a.t)} <span class="an">﴿${arD(i+1)}﴾</span></p><details><summary>المعنى</summary><p>${esc(a.m).replace(/\n/g,'<br>')}</p><p class="min"><a href="${esc(a.msrc)}" target="_blank" rel="noopener">${esc(QURAN.mt)}</a> · نص الآية: <a href="${esc(a.src)}" target="_blank" rel="noopener">${esc(QURAN.qt)}</a></p></details></div>`).join('')}</div>
-   <h2 class="pickh">مَن سمّعها كاملة؟</h2>${qticks(s.id)}
-   <p class="tip">طريقة مقترحة للحفظ: اقرؤوا الآية من المصحف ثلاث مرات، ثم ردّدوها بدون نظر، ثم اربطوها بالتي قبلها. التسميع على بابا أو ماما.</p>
-  </div></section>`;
-  bindTicks(()=>renderSurah(id));
+  let hide=false;
+  function drawS(){
+    app.innerHTML=`<section class="band top quran"><div class="wrap"><a class="back" href="#quran">→ القرآن والسنة</a>
+     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px">
+      <h1 style="margin:0">${esc(s.name)}</h1>
+      <button class="btn small ${hide?'ok':'ghost'}" id="q-hide-btn">${hide?'👁️ أظهر الآيات':'🙈 أخفِ الآيات لاختبار الحفظ'}</button>
+     </div>
+     ${hide?'<p class="min">اضغط على أي آية مخفية لكشفها والتأكد من حفظك!</p>':''}
+     <div class="mushaf">${s.ayat.map((a,i)=>`<div class="ayah"><p class="at${hide?' masked':''}" data-reveal="1">${esc(a.t)} <span class="an">﴿${arD(i+1)}﴾</span></p><details><summary>المعنى</summary><p>${esc(a.m).replace(/\n/g,'<br>')}</p>${a.msrc?`<p class="min"><a href="${esc(a.msrc)}" target="_blank" rel="noopener">${esc(QURAN.mt)}</a> · نص الآية: <a href="${esc(a.src)}" target="_blank" rel="noopener">${esc(QURAN.qt)}</a></p>`:''}</details></div>`).join('')}</div>
+     <h2 class="pickh">مَن سمّعها كاملة؟</h2>${qticks(s.id)}
+     <p class="tip">طريقة مقترحة للحفظ: اقرؤوا الآية من المصحف ثلاث مرات، ثم اضغطوا «أخفِ الآيات» لاختبار الحفظ!</p>
+    </div></section>`;
+    bindTicks(drawS);
+    document.getElementById('q-hide-btn').onclick=()=>{hide=!hide;drawS()};
+    app.querySelectorAll('[data-reveal]').forEach(p=>p.onclick=()=>p.classList.remove('masked'));
+  }
+  drawS();
 }
 
 /* ===== Talent lab: daily off-screen challenges across domains; enjoyment log reveals interests (no labels) ===== */
-let TCUR=null;
+let TCUR=null,TSHUF=0;
 function tget(){if(OWN)return learners.talent||{};try{return MEMT||JSON.parse(lsGet('daftar-talent')||'{}')}catch(e){return {}}}
 function tset(o){if(OWN){learners.talent=o;put('learners/talent',o)}else{MEMT=o;lsSet('daftar-talent',JSON.stringify(o))}}
 function tpeople(){const extra=Object.entries(learners).filter(([k,v])=>v&&v.daughter&&v.name).map(([k,v])=>[k,v.name]);return FAM.concat(extra)}
 function tprofile(who){const log=(tget()[who]||[]);const by={};log.forEach(e=>{const d=by[e.d]||(by[e.d]={n:0,joy:0,again:0});d.n++;d.joy+=e.joy;d.again+=e.again?1:0});
   return TALENT.domains.map(d=>({d,n:(by[d.id]||{}).n||0,score:by[d.id]?(by[d.id].joy/by[d.id].n)+(by[d.id].again/by[d.id].n):0}))}
-function tToday(who){const pr=tprofile(who),day=Math.floor(Date.now()/864e5),seed=[...who].reduce((a,c)=>a+c.charCodeAt(0),day*7);
+function tToday(who){const pr=tprofile(who),day=Math.floor(Date.now()/864e5)+TSHUF,seed=[...who].reduce((a,c)=>a+c.charCodeAt(0),day*7);
   const untried=pr.filter(x=>!x.n),liked=pr.filter(x=>x.n).sort((a,b)=>b.score-a.score);
   const rot=(arr,k)=>arr.length?arr[(seed+k)%arr.length]:null;
   const picks=[rot(untried,0)||rot(pr,0),liked[0]||rot(pr,3),rot(untried.length>1?untried:pr,5)].filter(Boolean);
@@ -1075,10 +1098,11 @@ function renderTalent(who){
      <div class="tcard big"><div class="ih"><span class="em">${d.em}</span><small>${esc(d.name)}</small></div><h1>${esc(c.t)}</h1><p>${esc(c.how)}</p>
      <h3>خلّصت؟ كيف كان؟</h3><div class="joy">${[['😐','عادي',1],['🙂','حلو',2],['🤩','رهيب!',3]].map(([e,t,v])=>`<button class="jb" data-joy="${v}"><span>${e}</span>${t}</button>`).join('')}</div>
      <label class="again"><input type="checkbox" id="again"> أبغى تحديات مثل هذا أكثر</label></div></div></section>`;
-    app.querySelectorAll('[data-joy]').forEach(b=>b.onclick=()=>{const o=tget();o[who]=(o[who]||[]).concat([{d:d.id,c:c.id,joy:+b.dataset.joy,again:document.getElementById('again').checked,date:today()}]).slice(-200);tset(o);TCUR=null;cheer(false);renderTalent(who)});
+    app.querySelectorAll('[data-joy]').forEach(b=>b.onclick=()=>{const o=tget();o[who]=(o[who]||[]).concat([{d:d.id,c:c.id,joy:+b.dataset.joy,again:document.getElementById('again').checked,date:today()}]).slice(-200);tset(o);if(window.FP&&FP.progress)FP.progress.addStars(who,1,'talent');TCUR=null;cheer(false);renderTalent(who)});
     return}
   app.innerHTML=`<section class="band top talent"><div class="wrap"><a class="back" href="#talent">→ مختبر المواهب</a>
    <div class="hello"><span class="owl">${OWL}</span><div><h1>تحديات ${esc(name)} اليوم</h1><p>اختر واحدًا (أو الثلاثة!). كل تحدٍّ نحو ١٠ دقائق.</p></div></div>
+   <div style="margin-bottom:12px"><button class="btn ghost small" id="t-shuf">🎲 تحدّيات جديدة</button></div>
    <div class="ideas">${tdy.map(({d,c},i)=>`<div class="idea tc"><div class="ih"><span class="em">${d.em}</span><b>${esc(c.t)}</b></div><p class="min">${esc(d.name)}</p><p>${esc(c.how)}</p><button class="btn small" data-go="${i}">ابدأ التحدي</button></div>`).join('')}</div>
   </div></section>
   <section class="band"><div class="wrap"><h2>ما يستمتع به ${esc(name)} حتى الآن</h2>
@@ -1086,11 +1110,12 @@ function renderTalent(who){
    <p class="min">هذه ملاحظات عن الاستمتاع، لا حكم على القدرة. المجالات التي يتكرر فيها «رهيب!» و«أبغى أكثر» تستحق أن نعطيها وقتًا أكبر.</p>`:'<p class="min">جرّب أول تحدٍّ، وتبدأ الصورة تتضح.</p>'}
   </div></section>`;
   app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{TCUR={who,...tdy[+b.dataset.go]};renderTalent(who)});
+  const sb=document.getElementById('t-shuf');if(sb)sb.onclick=()=>{TSHUF++;renderTalent(who)};
 }
 
 /* parent corner: family members (names stay in owner-only db) */
 const _renderParent=renderParent;
-renderParent=function(){_renderParent();if(!parentOk||!OWN)return;const first=app.querySelector('.panel');if(!first||app.querySelector('#famp'))return;
+renderParent=function(){_renderParent();if(!parentOk)return;const first=app.querySelector('.panel');if(first&&window.FP&&!app.querySelector('#fp-baby-cfg')){first.insertAdjacentHTML('beforebegin',FP.parentPanelHtml());FP.bindParentPanel()}if(!OWN)return;if(!first||app.querySelector('#famp'))return;
   const ds=Object.entries(learners).filter(([k,v])=>v&&v.daughter);
   first.insertAdjacentHTML('beforebegin',`<div class="panel" id="famp"><h3>أفراد العائلة في مختبر المواهب</h3><p class="min">الأسماء محفوظة في حسابك فقط، ولا يراها من يفتح الرابط العام.</p>
    <ul class="log">${ds.map(([k,v])=>`<li><span>${esc(v.name)}</span><span class="min">${esc(v.age||'')}</span><button class="btn ghost small" data-fdel="${esc(k)}">حذف</button></li>`).join('')||'<li><span class="min">لا أحد بعد.</span></li>'}</ul>
