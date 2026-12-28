@@ -358,6 +358,10 @@ function renderHome(){
   WARM=null;const n=nextAct(),ns=n&&sub(n.subject),n2=n&&(WACTS().find(a=>a!==n&&!R(a.id).done&&a.subject!==n.subject)||WACTS().find(a=>a!==n&&!R(a.id).done)),w=warmAct();
   app.innerHTML=`<section class="band top"><div class="wrap"><a class="back" href="#">→ البيت</a>
    <div class="hello"><span class="owl">${OWL}</span><div><h1>أهلًا يا وضحى!</h1><p>أنا البومة المعلّمة. اختاري مادة، أو ابدئي مغامرة اليوم.</p></div></div>
+   <div class="pick2" style="margin-bottom:14px">
+    <a class="pk" href="#w-speed" style="--c:#e64980"><span class="ic">⚡</span><span class="tx"><small>تحدّي ٦٠ ثانية</small><b>سباق الأسئلة السريع</b><small>أسئلة متجددة من كل المواد مع كومبو نقاط!</small></span><span class="btn">ابدئي</span></a>
+    <a class="pk" href="#t-tryout-wadha" style="--c:#1098ad"><span class="ic">🎨</span><span class="tx"><small>استراحة إبداعية</small><b>المرسم وتدريب السباحة</b><small>ارسمي بحرية أو جرّبي تمارين السباحة والألغاز</small></span><span class="btn">افتحي</span></a>
+   </div>
    ${n?(mode==='wait'?'<div class="today"><div><b>لحظة…</b></div></div>':`<h2 class="pickh">اختاري مغامرة اليوم</h2><div class="pick2">${pickCard(n)}${n2?pickCard(n2):''}</div>${w?`<a class="warm" href="#a-warmup"><span>🔁</span><span><b>إحماء ٣ دقائق</b><small>أسئلة تعبتنا قبل، نجرّبها من جديد</small></span><span class="go">▶</span></a>`:''}`):`<div class="today"><div><b>أنهيتِ كل الأنشطة الموجودة! 🌟</b><small>بابا سيضيف أنشطة جديدة قريبًا.</small></div></div>`}
   </div></section>
   <section class="band"><div class="wrap">
@@ -1000,7 +1004,8 @@ function renderMama(){
    <div class="hello"><span class="owl">${OWL}</span><div><h1>أهلًا ماما! ☕</h1><p>عشر دقائق في اليوم تكفي. كل وحدة عن موقف من حياتكِ اليومية، والمعلّمة معكِ بالعربي.</p></div></div>
    <div class="pick2" style="margin-bottom:14px">
     <a class="pk" href="#m-cards" style="--c:#ad1457"><span class="ic">🃏</span><span class="tx"><small>مراجعة ذكية</small><b>بطاقات الكلمات (Flashcards)</b><small>تتكيّف مع مستواكِ وتكرر ما تحتاجينه</small></span><span class="btn">ابدئي</span></a>
-    <a class="pk" href="#m-phrases" style="--c:#d81b60"><span class="ic">💬</span><span class="tx"><small>مواقف حقيقية</small><b>عبارات يومية وحوارات</b><small>المقهى، العيادة، المدرسة، المطار بالنطق</small></span><span class="btn">جرّبي</span></a>
+    <a class="pk" href="#m-build" style="--c:#8e24aa"><span class="ic">🧩</span><span class="tx"><small>تحدّي ممتع</small><b>تركيب الجمل الإنجليزية</b><small>رتّبي الكلمات واسمعي الجملة بالنطق الصحيح</small></span><span class="btn">العبِي</span></a>
+    <a class="pk" href="#m-phrases" style="--c:#d81b60"><span class="ic">💬</span><span class="tx"><small>مواقف حقيقية</small><b>عبارات يومية وحوارات</b><small>المقهى، النادي والسباحة، العيادة بالنطق</small></span><span class="btn">جرّبي</span></a>
    </div>
    ${mode==='wait'?'<div class="today"><div><b>لحظة…</b></div></div>':!lvDone?`<h2 class="pickh">من وين نبدأ؟</h2><div class="pick2"><a class="pk" href="#a-mama-level" style="--c:#c2185b"><span class="ic">🧭</span><span class="tx"><small>اختبار قصير</small><b>نختار لكِ البداية</b><small>٩ أسئلة سهلة · نحو ٥ دقائق</small></span><span class="btn">ابدئي</span></a><a class="pk" href="#a-mama-u0" style="--c:#f06292"><span class="ic">🌱</span><span class="tx"><small>الوحدة ٠</small><b>أبدأ من الصفر</b><small>الحروف والأرقام والتحيات</small></span><span class="btn">ابدئي</span></a></div>`
    :nx?`<h2 class="pickh">درس اليوم</h2><div class="pick2">${pickCard(nx)}</div>`:`<div class="today"><div><b>أنهيتِ كل الوحدات! 🌟</b><small>استمتعي بالبطاقات الذكية والحوارات اليومية.</small></div></div>`}
@@ -1057,7 +1062,10 @@ function renderSurah(id){
     app.innerHTML=`<section class="band top quran"><div class="wrap"><a class="back" href="#quran">→ القرآن والسنة</a>
      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px">
       <h1 style="margin:0">${esc(s.name)}</h1>
-      <button class="btn small ${hide?'ok':'ghost'}" id="q-hide-btn">${hide?'👁️ أظهر الآيات':'🙈 أخفِ الآيات لاختبار الحفظ'}</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+       <button class="btn small ${hide?'ok':'ghost'}" id="q-hide-btn">${hide?'👁️ أظهر الآيات':'🙈 أخفِ الآيات لاختبار الحفظ'}</button>
+       <a class="btn small" href="#q-order-${esc(s.id)}">🧩 لعبة ترتيب الآيات</a>
+      </div>
      </div>
      ${hide?'<p class="min">اضغط على أي آية مخفية لكشفها والتأكد من حفظك!</p>':''}
      <div class="mushaf">${s.ayat.map((a,i)=>`<div class="ayah"><p class="at${hide?' masked':''}" data-reveal="1">${esc(a.t)} <span class="an">﴿${arD(i+1)}﴾</span></p><details><summary>المعنى</summary><p>${esc(a.m).replace(/\n/g,'<br>')}</p>${a.msrc?`<p class="min"><a href="${esc(a.msrc)}" target="_blank" rel="noopener">${esc(QURAN.mt)}</a> · نص الآية: <a href="${esc(a.src)}" target="_blank" rel="noopener">${esc(QURAN.qt)}</a></p>`:''}</details></div>`).join('')}</div>
@@ -1101,8 +1109,12 @@ function renderTalent(who){
     app.querySelectorAll('[data-joy]').forEach(b=>b.onclick=()=>{const o=tget();o[who]=(o[who]||[]).concat([{d:d.id,c:c.id,joy:+b.dataset.joy,again:document.getElementById('again').checked,date:today()}]).slice(-200);tset(o);if(window.FP&&FP.progress)FP.progress.addStars(who,1,'talent');TCUR=null;cheer(false);renderTalent(who)});
     return}
   app.innerHTML=`<section class="band top talent"><div class="wrap"><a class="back" href="#talent">→ مختبر المواهب</a>
-   <div class="hello"><span class="owl">${OWL}</span><div><h1>تحديات ${esc(name)} اليوم</h1><p>اختر واحدًا (أو الثلاثة!). كل تحدٍّ نحو ١٠ دقائق.</p></div></div>
-   <div style="margin-bottom:12px"><button class="btn ghost small" id="t-shuf">🎲 تحدّيات جديدة</button></div>
+   <div class="hello"><span class="owl">${OWL}</span><div><h1>مختبر مواهب ${esc(name)} 🌟</h1><p>اكتشف مهاراتك بأكثر من طريقة: اختبار الميول، التجربة المباشرة للرسم والسباحة، أو التحديات اليومية!</p></div></div>
+   <div class="pick2" style="margin-bottom:14px">
+    <a class="pk" href="#t-quiz-${esc(who)}" style="--c:#ef6c00"><span class="ic">🧭</span><span class="tx"><small>اكتشاف ذكي</small><b>اختبار اكتشاف الميول والمواهب</b><small>٨ مواقف ممتعة تطلع لك أقوى ٣ مواهب مع نصائح لبابا وماما</small></span><span class="btn">ابدأ</span></a>
+    <a class="pk" href="#t-tryout-${esc(who)}" style="--c:#0ca678"><span class="ic">🎨</span><span class="tx"><small>جرّب الآن داخل الشاشة</small><b>مرسم حر + مدرب السباحة + ألغاز</b><small>ارسم، تدرّب على نفَس السباحة، أو حل لغزاً</small></span><span class="btn">جرّب</span></a>
+   </div>
+   <div style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h2 style="margin:0">🎯 تحديات عملية اليوم</h2><button class="btn ghost small" id="t-shuf">🎲 تحدّيات جديدة</button></div>
    <div class="ideas">${tdy.map(({d,c},i)=>`<div class="idea tc"><div class="ih"><span class="em">${d.em}</span><b>${esc(c.t)}</b></div><p class="min">${esc(d.name)}</p><p>${esc(c.how)}</p><button class="btn small" data-go="${i}">ابدأ التحدي</button></div>`).join('')}</div>
   </div></section>
   <section class="band"><div class="wrap"><h2>ما يستمتع به ${esc(name)} حتى الآن</h2>
