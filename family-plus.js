@@ -256,9 +256,10 @@
     document.getElementById('fp-clr').onclick = fillBg;
     document.getElementById('fp-save-art').onclick = ()=>{
       progress.addStars(who, 2, 'draw');
+      if(window.SP && SP.saveArt) SP.saveArt(who, cv.toDataURL('image/png'), 'لوحة من المرسم الحر');
+      if(window.AE) AE.sfx.chestOpen();
       if(typeof confetti==='function') confetti(80);
-      if(typeof sfx==='function') sfx('win');
-      alert('لوحة فنية رائعة! أُضيفت نجمتان لموهبة الرسم 🎨⭐');
+      location.hash = 'gallery';
     };
   }
 

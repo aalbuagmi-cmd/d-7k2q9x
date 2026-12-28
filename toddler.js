@@ -1,19 +1,16 @@
-/* ===== عالم الصغير المتطور (Lingokids+ HTML5 Canvas 2D Tactile Engine) =====
-   Continuous 20-stage journey ("يطلع من مرحلة يدخل مرحلة") + World Cards.
-   ZERO boring quiz buttons! 100% hands-on finger play:
-   - Clean & Wash Canvas (real scrub-away mud/dirt with soap bubbles!)
-   - Rainbow Finger Tracing Canvas (ABC, 123, Arabic, Shapes with sparkle trail & live reveal!)
-   - Swipe-to-Slice & Cook Kitchen (swipe to chop fruit/veggies, stir, feed cheering character!)
-   - Real Drag-and-Drop Park/Ocean Cleanup (drag trash into smiling bins -> flowers bloom!)
-   - Magic Coloring & Sticker Canvas (crayon/rainbow brush + bouncing talking stickers!)
-   - Interactive Animal Music Band (toggle live looping instruments + rainbow xylophone!)
-   - Weather Dress-Up & Goodnight Stars Bedtime Ritual. */
+/* ===== عالم الصغير الاحترافي v3 (Lingokids+ Studio Edition) =====
+   - Custom Pixar/Lingokids-grade cartoon illustrations (assets/art/*.webp)
+   - Natural Neural Studio TTS voices (AE.playClip) + Real Foley SFX + Music toggle
+   - Tap-to-Open Treasure Chest / Mystery Prize after EVERY stage
+   - Cloud Wipe cinematic transition between stages
+   - Zero-Text Ghost Hand (appears after 3.5s inactivity, vanishes on touch)
+   - Squash & Stretch + interactive sky elements + Montessori routines (Swim Bag, Calm Breathing) */
 (function(){
   let TD = null;
   let T = null;
-  let tAudio = null;
   let holdTimer = null;
   let bandTimer = null;
+  let ghostTimer = null;
 
   fetch('toddler.json').then(r=>r.json()).then(j=>{
     TD = j;
@@ -26,50 +23,63 @@
 
   function babyName(){ return (typeof learners !== 'undefined' && learners.baby && learners.baby.name) || lsGet('baby-name') || 'الصغير'; }
   function babyAge(){ return (typeof learners !== 'undefined' && learners.baby && learners.baby.age) || lsGet('baby-age') || '2'; }
-  function langMode(){ return (typeof learners !== 'undefined' && learners.baby && learners.baby.langMode) || lsGet('baby-lang') || 'en-more'; }
   function toddlerStars(){ return (window.FP && FP.progress) ? (FP.progress.get('baby').stars || 0) : +(lsGet('baby-stars') || 0); }
   function stageIdx(){ return +(lsGet('baby-stage-idx') || 0); }
   function setStageIdx(i){ lsSet('baby-stage-idx', String(Math.max(0, i))); }
+  function prizes(){ try{ return JSON.parse(lsGet('baby-prizes') || '[]'); }catch(e){ return []; } }
+  function addPrize(p){
+    const arr = prizes();
+    if(!arr.some(x=>x.em === p.em)){ arr.push(p); lsSet('baby-prizes', JSON.stringify(arr)); }
+  }
   function addStar(n, topic){
     if(window.FP && FP.progress) FP.progress.addStars('baby', n || 1, topic || 'stage');
     else lsSet('baby-stars', String(toddlerStars() + (n || 1)));
   }
 
-  /* --- 0ms Web Audio Synthesizer --- */
-  function getCtx(){
-    try{
-      if(!tAudio) tAudio = new (window.AudioContext || window.webkitAudioContext)();
-      if(tAudio.state === 'suspended') tAudio.resume();
-      return tAudio;
-    }catch(e){ return null; }
+  function stopAll(){
+    if(bandTimer){ clearInterval(bandTimer); bandTimer = null; }
+    if(ghostTimer){ clearTimeout(ghostTimer); ghostTimer = null; }
+    if(window.AE) AE.stopVoice();
   }
-  function tone(freq, dur, type, vol, delay){
-    const c = getCtx(); if(!c) return;
-    try{
-      const now = c.currentTime + (delay || 0);
-      const o = c.createOscillator(), g = c.createGain();
-      o.type = type || 'sine'; o.frequency.setValueAtTime(freq, now);
-      g.gain.setValueAtTime(0.001, now);
-      g.gain.exponentialRampToValueAtTime(vol || 0.2, now + 0.02);
-      g.gain.exponentialRampToValueAtTime(0.001, now + (dur || 0.28));
-      o.connect(g); g.connect(c.destination);
-      o.start(now); o.stop(now + (dur || 0.3));
-    }catch(e){}
-  }
-  function playBubble(){ tone(520 + Math.random()*380, 0.09, 'sine', 0.14, 0); }
-  function playSlice(){ tone(900, 0.07, 'sawtooth', 0.12, 0); tone(420, 0.09, 'triangle', 0.15, 0.05); }
-  function playCheer(){
-    if(document.body.classList.contains('bedtime')){ tone(392, 0.6, 'sine', 0.12, 0); tone(523, 0.7, 'sine', 0.12, 0.2); return; }
-    [523.25, 659.25, 783.99, 1046.5].forEach((f,i)=>tone(f, 0.18, 'triangle', 0.2, i*0.09));
-  }
-  function stopBand(){ if(bandTimer){ clearInterval(bandTimer); bandTimer = null; } }
 
-  function tspeak(en, ar){
-    if(typeof say !== 'function') return Promise.resolve();
-    if(langMode() === 'balanced' && ar){
-      return say(en, true, true).then(()=>new Promise(res=>setTimeout(()=>say(ar, false, true).then(res), 180)));
-    }
-    return say(en, true, true);
+  function speakClip(clipKey, fallbackEn, fallbackAr){
+    if(window.AE && clipKey) return AE.playClip(clipKey, fallbackEn, fallbackAr);
+    if(typeof say === 'function' && fallbackEn) return say(fallbackEn, true, true);
+    return Promise.resolve();
+  }
+  function sfxDo(name, arg){
+    if(window.AE && AE.sfx && AE.sfx[name]) AE.sfx[name](arg);
+  }
+
+  /* --- Cloud Wipe Cinematic Transition --- */
+  function cloudWipe(cb){
+    const w = document.createElement('div');
+    w.className = 'td-wipe';
+    w.innerHTML = '<span>☁️</span><span>✨</span><span>☁️</span>';
+    document.body.appendChild(w);
+    sfxDo('hop');
+    setTimeout(()=>{ if(cb) cb(); }, 280);
+    setTimeout(()=>{ w.classList.add('out'); setTimeout(()=>w.remove(), 350); }, 520);
+  }
+
+  /* --- Zero-Text Ghost Hand (shows after 3.5s if child hasn't touched yet) --- */
+  function scheduleGhostHand(container, mode){
+    clearTimeout(ghostTimer);
+    if(!container) return;
+    let touched = false;
+    const hide = ()=>{
+      touched = true; clearTimeout(ghostTimer);
+      const old = container.querySelector('.td-ghost-hand');
+      if(old) old.remove();
+    };
+    container.addEventListener('pointerdown', hide, { once: true });
+    ghostTimer = setTimeout(()=>{
+      if(touched || !document.body.contains(container)) return;
+      const g = document.createElement('div');
+      g.className = 'td-ghost-hand ' + (mode || 'rub');
+      g.textContent = '👆';
+      container.appendChild(g);
+    }, 3200);
   }
 
   function bindKidLock(btn, targetHash){
@@ -77,28 +87,25 @@
     const clear = ()=>{ clearTimeout(holdTimer); btn.classList.remove('holding'); };
     btn.onpointerdown = e=>{
       e.preventDefault(); btn.classList.add('holding'); clearTimeout(holdTimer);
-      holdTimer = setTimeout(()=>{ btn.classList.remove('holding'); stopBand(); hush(); T = null; location.hash = targetHash || ''; }, 1050);
+      holdTimer = setTimeout(()=>{ btn.classList.remove('holding'); stopAll(); hush(); T = null; cloudWipe(()=>{ location.hash = targetHash || ''; }); }, 1000);
     };
     btn.onpointerup = clear; btn.onpointerleave = clear; btn.onpointercancel = clear;
   }
 
-  function cardArt(id){
-    const arts = {
+  function worldCardVisual(w){
+    if(w.img) return `<img src="${esc(w.img)}" alt="${esc(w.en)}" class="td-card-img" loading="lazy">`;
+    const svgs = {
       trace:`<svg viewBox="0 0 180 110" class="td-svg"><path d="M40 88 L76 22 L112 88 M54 64 L98 64" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="10 12"/><circle cx="76" cy="22" r="12" fill="#ffd43b"/><text x="132" y="72" font-size="42">✏️</text></svg>`,
-      clean:`<svg viewBox="0 0 180 110" class="td-svg"><circle cx="74" cy="60" r="34" fill="#fff" opacity=".92"/><text x="48" y="74" font-size="48">🐶</text><circle cx="122" cy="36" r="14" fill="#e7f5ff" opacity=".85"/><circle cx="142" cy="58" r="10" fill="#e7f5ff" opacity=".8"/><text x="112" y="88" font-size="38">🧽</text></svg>`,
-      food:`<svg viewBox="0 0 180 110" class="td-svg"><path d="M46 74 Q90 18 134 74 Z" fill="#ffd43b" stroke="#f08c00" stroke-width="4"/><path d="M56 70 Q90 36 124 70" fill="#51cf66"/><path d="M64 70 Q90 46 116 70" fill="#ff595e"/><text x="20" y="90" font-size="34">🍉</text><text x="128" y="42" font-size="30">✨</text></svg>`,
-      recycling:`<svg viewBox="0 0 180 110" class="td-svg"><rect x="28" y="44" width="46" height="52" rx="10" fill="#339af0"/><rect x="104" y="44" width="46" height="52" rx="10" fill="#fcc419"/><circle cx="44" cy="66" r="4" fill="#fff"/><circle cx="58" cy="66" r="4" fill="#fff"/><circle cx="120" cy="66" r="4" fill="#2d1b69"/><circle cx="134" cy="66" r="4" fill="#2d1b69"/><text x="74" y="38" font-size="34">🌸</text></svg>`,
       color:`<svg viewBox="0 0 180 110" class="td-svg"><circle cx="54" cy="56" r="24" fill="#ffca3a"/><circle cx="96" cy="46" r="24" fill="#ff595e"/><circle cx="130" cy="66" r="22" fill="#4dabf7"/><text x="68" y="86" font-size="40">🎨</text></svg>`,
       instruments:`<svg viewBox="0 0 180 110" class="td-svg"><rect x="24" y="28" width="18" height="62" rx="9" fill="#ff595e"/><rect x="48" y="34" width="18" height="56" rx="9" fill="#ffca3a"/><rect x="72" y="40" width="18" height="50" rx="9" fill="#8ac926"/><rect x="96" y="46" width="18" height="44" rx="9" fill="#1982c4"/><text x="124" y="76" font-size="44">🥁</text></svg>`,
-      seasons:`<svg viewBox="0 0 180 110" class="td-svg"><circle cx="50" cy="40" r="20" fill="#ffd43b"/><text x="86" y="74" font-size="50">☂️</text><text x="24" y="92" font-size="30">🌧️</text></svg>`,
-      bedtime:`<svg viewBox="0 0 180 110" class="td-svg"><path d="M84 20 A32 32 0 1 0 118 76 A24 24 0 1 1 84 20 Z" fill="#ffe066"/><circle cx="42" cy="36" r="5" fill="#fff"/><circle cx="136" cy="34" r="6" fill="#ffd43b"/><text x="120" y="86" font-size="32">⭐</text></svg>`
+      bedtime:`<svg viewBox="0 0 180 110" class="td-svg"><path d="M84 20 A32 32 0 1 0 118 76 A24 24 0 1 1 84 20 Z" fill="#ffe066"/><circle cx="42" cy="36" r="5" fill="#fff"/><circle cx="136" cy="34" r="6" fill="#ffd43b"/><text x="120" y="86" font-size="32">🫧</text></svg>`
     };
-    return arts[id] || '';
+    return svgs[w.id] || '';
   }
 
   /* --- Router --- */
   function toddlerRender(h){
-    stopBand(); hush(); T = null;
+    stopAll(); hush(); T = null;
     if(typeof micOff === 'function') micOff();
     if(!TD){ app.innerHTML = `<div class="td-shell"><div class="td-wrap"><p class="td-load">Loading PlayWorld… ✨</p></div></div>`; return; }
     if(h === 'baby') return renderHub();
@@ -116,23 +123,33 @@
   }
   window.toddlerRender = toddlerRender;
 
-  /* --- Hub: Continuous Stage Journey Map + World Cards --- */
+  /* --- Main Studio Hub --- */
   function renderHub(){
     const name = babyName(), age = babyAge(), stars = toddlerStars();
     const cur = stageIdx() % TD.stages.length;
     const curSt = TD.stages[cur];
     const calm = document.body.classList.contains('bedtime');
-    const unlocked = TD.garden.filter(g=>stars >= g.stars);
+    const musOn = window.AE && AE.musicOn();
+    const myPrizes = prizes();
 
     app.innerHTML = `<div class="td-shell${calm ? ' calm' : ''}">
-      <div class="td-stars-bg" aria-hidden="true"><span>✦</span><span>★</span><span>✦</span><span>★</span><span>✦</span><span>★</span></div>
+      <div class="td-sky-toys">
+        <button class="td-sky-toy" id="td-sun-toy" aria-label="الشمس">☀️</button>
+        <button class="td-sky-toy" id="td-cloud-toy" aria-label="الغيمة">☁️</button>
+      </div>
       <div class="td-wrap">
         <header class="td-bar">
-          <button class="td-lock" id="td-home-lock" aria-label="اضغط مطولاً للرجوع للبيت"><span class="td-ring"></span><span>🏠</span><small>اضغط مطولاً</small></button>
-          <div class="td-brand" dir="ltr"><span class="td-panda">${calm ? '😴' : '🐼'}</span><div><b>PlayWorld</b><small>Made with ❤️ for ${esc(name)}, ${esc(age)} yrs</small></div></div>
+          <button class="td-lock" id="td-home-lock"><span class="td-ring"></span><span>🏠</span><small>اضغط مطولاً</small></button>
+          <div class="td-brand" dir="ltr">
+            <button class="td-mascot-btn" id="td-mascot-btn" aria-label="باندا">
+              <img src="assets/art/panda.webp" alt="Panda" class="td-mascot-img">
+            </button>
+            <div><b>PlayWorld</b><small>Made with ❤️ for ${esc(name)}, ${esc(age)} yrs</small></div>
+          </div>
           <div class="td-actions">
             <a class="td-pill star" href="#b-garden">⭐ <b>${arD(stars)}</b></a>
-            <button class="td-pill moon" id="td-calm-btn">${calm ? '☀️' : '🌙'}</button>
+            <button class="td-pill" id="td-mus-btn" aria-label="الموسيقى">${musOn ? '🎵' : '🔇'}</button>
+            <button class="td-pill moon" id="td-calm-btn" aria-label="وضع النوم">${calm ? '☀️' : '🌙'}</button>
             <a class="td-pill parent" href="#b-parents">👨‍👩‍👦 <small>الوالدين</small></a>
           </div>
         </header>
@@ -141,57 +158,73 @@
           <div class="td-hero-txt">
             <span class="td-stage-pill">🗺️ المرحلة ${arD(cur + 1)} من ${arD(TD.stages.length)}</span>
             <h1 dir="ltr">${esc(curSt.title)}</h1>
-            <p>${esc(curSt.ar)} — يطلع من مرحلة ويدخل اللي بعدها تلقائياً بتنوّع كامل!</p>
+            <p>${esc(curSt.ar)} — أكمل المرحلة وافتح صندوق الكنز لتنتقل للمرحلة التالية!</p>
           </div>
-          <a class="td-cta" href="#b-journey" dir="ltr"><span>▶</span><b>Play Stage ${cur + 1}!</b></a>
+          <button class="td-cta" id="td-play-now" dir="ltr"><span>▶</span><b>Play Stage ${cur + 1}!</b></button>
         </section>
 
         <div class="td-map-strip">
           ${TD.stages.map((s, i)=>{
             const st = i < cur ? 'done' : i === cur ? 'now' : '';
-            const em = s.type==='clean'?'🧽':s.type==='trace'?'✏️':s.type==='cook'?'🥗':s.type==='recycle'?'♻️':s.type==='color'?'🎨':s.type==='band'?'🥁':s.type==='dress'?'☂️':'🌙';
-            return `<a class="td-node ${st}" href="#b-st-${esc(s.id)}"><span>${em}</span><b>${arD(i+1)}</b></a>`;
+            const em = s.type==='clean'?'🚿':s.type==='trace'?'✏️':s.type==='cook'?'🥗':s.type==='recycle'?'♻️':s.type==='color'?'🎨':s.type==='band'?'🥁':s.type==='pack'?'🏊':s.type==='breathe'?'🫧':'🌙';
+            return `<a class="td-node ${st}" href="#b-st-${esc(s.id)}">${i===cur?'<img src="assets/art/panda.webp" class="td-node-panda" alt="">':''}<span>${em}</span><b>${arD(i+1)}</b></a>`;
           }).join('')}
         </div>
 
         <h2 class="td-sec-title" dir="ltr"><span>✨ Worlds to Play</span><small dir="rtl">أو اختر عالماً مباشرة</small></h2>
         <div class="td-grid">
           ${TD.worlds.map(w=>`
-            <a class="td-card" href="#b-${esc(w.id)}" style="--cbg:${w.bg};--cacc:${w.accent}">
+            <a class="td-card" href="#b-${esc(w.id)}" style="--cbg:${w.bg}">
               ${w.badge ? `<span class="td-badge" dir="ltr">${esc(w.badge)}</span>` : ''}
-              <div class="td-art">${cardArt(w.id)}</div>
+              <div class="td-art">${worldCardVisual(w)}</div>
               <div class="td-card-lbl"><b dir="ltr">${esc(w.en)}</b><small>${esc(w.ar)}</small></div>
             </a>`).join('')}
         </div>
 
         <section class="td-garden-preview">
-          <div class="td-gp-head"><b>🌱 حديقة ${esc(name)} الحية (${arD(unlocked.length)} / ${arD(TD.garden.length)})</b><a href="#b-garden">افتح الحديقة ▶</a></div>
-          <div class="td-gp-row">${TD.garden.map(g=>{
-            const ok = stars >= g.stars;
-            return `<button class="td-gp-item${ok?' on':''}" data-gitem="${esc(g.en)}" data-gar="${esc(g.ar)}" ${ok?'':'disabled'}><span>${ok?g.em:'🔒'}</span></button>`;
-          }).join('')}</div>
+          <div class="td-gp-head"><b>🎁 غرفة جوائز وحديقة ${esc(name)} (${arD(myPrizes.length)} هدية · ⭐ ${arD(stars)})</b><a href="#b-garden">افتح الغرفة والحديقة ▶</a></div>
+          <div class="td-gp-row">
+            ${myPrizes.map(p=>`<button class="td-gp-item on" data-gitem="${esc(p.en)}"><span>${p.em}</span></button>`).join('')}
+            ${TD.garden.map(g=>{
+              const ok = stars >= g.stars;
+              return `<button class="td-gp-item${ok?' on':''}" data-gitem="${esc(g.en)}" ${ok?'':'disabled'}>${ok && g.img ? `<img src="${esc(g.img)}" alt="" class="td-mini-img">` : `<span>${ok?g.em:'🔒'}</span>`}</button>`;
+            }).join('')}
+          </div>
         </section>
       </div>
     </div>`;
 
     bindKidLock(document.getElementById('td-home-lock'), '');
-    const cb = document.getElementById('td-calm-btn');
-    if(cb) cb.onclick = ()=>{ if(window.FP && FP.bedtime) FP.bedtime.toggle(); else document.body.classList.toggle('bedtime'); renderHub(); };
-    app.querySelectorAll('[data-gitem]').forEach(b=>b.onclick=()=>{ playCheer(); b.classList.remove('td-pop'); void b.offsetWidth; b.classList.add('td-pop'); tspeak(b.dataset.gitem + '!', b.dataset.gar); });
+    document.getElementById('td-play-now').onclick = ()=>cloudWipe(()=>{ location.hash = 'b-journey'; });
+    document.getElementById('td-mascot-btn').onclick = (e)=>{
+      e.currentTarget.classList.remove('squash'); void e.currentTarget.offsetWidth; e.currentTarget.classList.add('squash');
+      sfxDo('hop'); speakClip('hi_play', "Hi friend! Let's play!");
+    };
+    document.getElementById('td-sun-toy').onclick = (e)=>{ e.currentTarget.classList.toggle('spin'); sfxDo('cheer'); if(typeof burst==='function') burst('☀️'); };
+    document.getElementById('td-cloud-toy').onclick = ()=>{ sfxDo('bubble'); if(typeof burst==='function') burst('💧'); };
+    document.getElementById('td-mus-btn').onclick = ()=>{ if(window.AE){ AE.setMusic(!AE.musicOn()); renderHub(); } };
+    document.getElementById('td-calm-btn').onclick = ()=>{ if(window.FP && FP.bedtime) FP.bedtime.toggle(); else document.body.classList.toggle('bedtime'); renderHub(); };
+    app.querySelectorAll('[data-gitem]').forEach(b=>b.onclick=()=>{ sfxDo('hop'); b.classList.remove('squash'); void b.offsetWidth; b.classList.add('squash'); if(typeof say==='function') say(b.dataset.gitem + '!', true, true); });
   }
 
+  /* --- Living Garden & Toy Prize Room --- */
   function renderGarden(){
-    const name = babyName(), stars = toddlerStars();
+    const name = babyName(), stars = toddlerStars(), myPrizes = prizes();
     app.innerHTML = `<div class="td-shell"><div class="td-wrap">
-      <header class="td-bar"><a class="td-pill" href="#baby">← رجوع</a><div class="td-brand"><b>🌱 حديقة ${esc(name)} الحية</b></div><span class="td-pill star">⭐ <b>${arD(stars)}</b></span></header>
-      <div class="td-garden-stage"><div class="td-sky-band">☀️ ☁️ ☁️</div>
+      <header class="td-bar"><a class="td-pill" href="#baby">← رجوع</a><div class="td-brand"><b>🌱 حديقة وجوائز ${esc(name)}</b></div><span class="td-pill star">⭐ <b>${arD(stars)}</b></span></header>
+      ${myPrizes.length ? `<div class="td-garden-preview" style="margin-top:0;margin-bottom:16px">
+        <div class="td-gp-head"><b>🎁 هدايا صندوق الكنز (${arD(myPrizes.length)})</b></div>
+        <div class="td-meadow">${myPrizes.map(p=>`<button class="td-creature live" data-en="${esc(p.en)}"><span class="em">${p.em}</span><b dir="ltr">${esc(p.en)}</b><small>${esc(p.ar)}</small></button>`).join('')}</div>
+      </div>`:''}
+      <div class="td-garden-stage" style="background:url('assets/art/park.webp') center/cover no-repeat">
         <div class="td-meadow">${TD.garden.map((g,i)=>{
           const ok = stars >= g.stars;
-          return `<button class="td-creature${ok?' live':' locked'}" style="--d:${(i%4)*0.35}s" data-en="${esc(g.en)}" data-ar="${esc(g.ar)}" ${ok?'':'disabled'}>
-            <span class="em">${ok?g.em:'🥚'}</span><b dir="ltr">${ok?esc(g.en):'⭐ '+g.stars}</b><small>${ok?esc(g.ar):'قريباً'}</small></button>`;
+          return `<button class="td-creature${ok?' live':' locked'}" style="--d:${(i%4)*0.35}s" data-en="${esc(g.en)}" ${ok?'':'disabled'}>
+            ${ok && g.img ? `<img src="${esc(g.img)}" alt="" class="td-crea-img">` : `<span class="em">${ok?g.em:'🥚'}</span>`}
+            <b dir="ltr">${ok?esc(g.en):'⭐ '+g.stars}</b><small>${ok?esc(g.ar):'قريباً'}</small></button>`;
         }).join('')}</div></div>
     </div></div>`;
-    app.querySelectorAll('.td-creature.live').forEach(b=>b.onclick=()=>{ playCheer(); if(typeof burst==='function') burst('✨'); tspeak('Hello, ' + b.dataset.en + '!', b.dataset.ar); });
+    app.querySelectorAll('.td-creature.live').forEach(b=>b.onclick=()=>{ sfxDo('hop'); b.classList.remove('squash'); void b.offsetWidth; b.classList.add('squash'); if(typeof burst==='function') burst('✨'); if(typeof say==='function') say(b.dataset.en+'!',true,true); });
   }
 
   function renderParentsTab(){
@@ -215,35 +248,38 @@
     }
   }
 
-  /* --- Stage Runner Shell --- */
+  /* --- Stage Launcher --- */
   function launchStage(idx, isJourney, filterWorld){
-    stopBand();
+    stopAll();
     const st = TD.stages[idx % TD.stages.length];
     T = { idx: idx % TD.stages.length, st, isJourney: !!isJourney, filterWorld: filterWorld || null, done: false };
-    const calm = st.type === 'bedtime' || document.body.classList.contains('bedtime');
+    const calm = st.type === 'bedtime' || st.type === 'breathe' || document.body.classList.contains('bedtime');
+    const musOn = window.AE && AE.musicOn();
     app.innerHTML = `<div class="td-shell td-game${calm ? ' calm' : ''}">
       <div class="td-wrap">
         <header class="td-bar">
           <button class="td-lock" id="td-back-lock"><span class="td-ring"></span><span>✕</span><small>اضغط مطولاً</small></button>
-          <div class="td-stage-hdr">
-            <span class="td-stage-pill">المرحلة ${arD(T.idx + 1)} / ${arD(TD.stages.length)}</span>
-            <b dir="ltr">${esc(st.title)}</b>
+          <div class="td-stage-hdr"><span class="td-stage-pill">المرحلة ${arD(T.idx + 1)} / ${arD(TD.stages.length)}</span><b dir="ltr">${esc(st.title)}</b></div>
+          <div style="display:flex;gap:6px">
+            <button class="td-pill" id="td-gm-mus">${musOn ? '🎵' : '🔇'}</button>
+            <button class="td-pill hear" id="td-hear-btn">🔊</button>
           </div>
-          <button class="td-pill hear" id="td-hear-btn">🔊</button>
         </header>
         <div class="td-stage" id="td-stage"></div>
       </div>
     </div>`;
     bindKidLock(document.getElementById('td-back-lock'), 'baby');
-    const stageEl = document.getElementById('td-stage');
-    if(st.type === 'clean') mountCleanGame(stageEl, st);
-    else if(st.type === 'trace') mountTraceGame(stageEl, st);
-    else if(st.type === 'cook') mountCookGame(stageEl, st);
-    else if(st.type === 'recycle') mountRecycleGame(stageEl, st);
-    else if(st.type === 'color') mountColorGame(stageEl, st);
-    else if(st.type === 'band') mountBandGame(stageEl, st);
-    else if(st.type === 'dress') mountDressGame(stageEl, st);
-    else if(st.type === 'bedtime') mountBedtimeGame(stageEl, st);
+    document.getElementById('td-gm-mus').onclick = (e)=>{ if(window.AE){ AE.setMusic(!AE.musicOn()); e.currentTarget.textContent = AE.musicOn() ? '🎵' : '🔇'; } };
+    const el = document.getElementById('td-stage');
+    if(st.type === 'clean') mountCleanGame(el, st);
+    else if(st.type === 'trace') mountTraceGame(el, st);
+    else if(st.type === 'cook') mountCookGame(el, st);
+    else if(st.type === 'recycle') mountRecycleGame(el, st);
+    else if(st.type === 'pack') mountPackGame(el, st);
+    else if(st.type === 'color') mountColorGame(el, st);
+    else if(st.type === 'band') mountBandGame(el, st);
+    else if(st.type === 'breathe') mountBreatheGame(el, st);
+    else if(st.type === 'bedtime') mountBedtimeGame(el, st);
   }
 
   function nextStageIdx(){
@@ -255,470 +291,392 @@
     return (T.idx + 1) % TD.stages.length;
   }
 
-  /* --- Stage Complete -> Gift Box -> Seamless Next Stage! --- */
-  function completeStage(msgEn, msgAr, heroEm){
+  /* =========================================================================
+     TAP-TO-OPEN TREASURE CHEST REWARD -> ANIMATED MAP HOP -> NEXT STAGE!
+     ========================================================================= */
+  function completeStage(clipKey, msgEn, msgAr){
     if(T.done) return;
-    T.done = true; stopBand();
+    T.done = true; stopAll();
     addStar(1, T.st.world);
     const nxt = nextStageIdx();
     if(T.idx >= stageIdx()) setStageIdx(nxt);
-    playCheer();
-    if(typeof confetti === 'function' && T.st.type !== 'bedtime') confetti(110);
     const nextSt = TD.stages[nxt];
-    const stageEl = document.getElementById('td-stage');
-    if(!stageEl) return;
-    stageEl.innerHTML = `<div class="td-win">
-      <div class="td-win-em">${heroEm || '🎁'}</div>
-      <h2 dir="ltr">${esc(msgEn || 'Amazing Job! ⭐')}</h2>
-      <p>${esc(msgAr || 'أحسنت يا بطل! فتحت المرحلة التالية!')}</p>
-      <div class="td-win-row">
-        <button class="td-cta" id="td-go-next" dir="ltr">▶ Next: ${esc(nextSt.title)}</button>
-        <button class="td-pill big" id="td-replay">🔁 إعادة</button>
-        <a class="td-pill big star" href="#b-garden">🌱 الحديقة</a>
-      </div>
+    const prize = TD.prizes[(T.idx + toddlerStars()) % TD.prizes.length];
+    const el = document.getElementById('td-stage');
+    if(!el) return;
+
+    let taps = 0;
+    el.innerHTML = `<div class="td-chest-scene">
+      <h2 dir="ltr">Tap the Treasure Chest! ✨</h2>
+      <p>اضغط على صندوق الكنز ٣ مرات لتفتح هديتك!</p>
+      <button class="td-chest-btn" id="td-chest-btn">
+        <img src="assets/art/chest.webp" alt="Treasure Chest" class="td-chest-img">
+        <span class="td-chest-taps" id="td-ctaps">⭐ ⭐ ⭐</span>
+      </button>
     </div>`;
-    document.getElementById('td-go-next').onclick = ()=>launchStage(nxt, T.isJourney, T.filterWorld);
-    document.getElementById('td-replay').onclick = ()=>launchStage(T.idx, T.isJourney, T.filterWorld);
-    tspeak(msgEn || 'Yay! Amazing job! Ready for the next stage?', msgAr);
+    speakClip('open_chest', 'Tap the treasure chest to open your surprise!');
+    scheduleGhostHand(el, 'tap');
+
+    document.getElementById('td-chest-btn').onclick = (e)=>{
+      taps++;
+      const btn = e.currentTarget;
+      btn.classList.remove('chest-shake'); void btn.offsetWidth; btn.classList.add('chest-shake');
+      sfxDo('chestTap', taps);
+      if(typeof burst === 'function') burst('✨');
+      if(taps >= 3){
+        addPrize(prize);
+        sfxDo('chestOpen');
+        if(typeof confetti === 'function') confetti(140);
+        speakClip('surprise', 'Ta-da! Look at your new prize!');
+        el.innerHTML = `<div class="td-win">
+          <div class="td-prize-pop"><span>${prize.em}</span></div>
+          <h2 dir="ltr">${esc(prize.en)}! 🎉</h2>
+          <p>${esc(msgAr || 'هدية جديدة أُضيفت لغرفتك!')} (${esc(prize.ar)})</p>
+          <div class="td-hop-track">
+            <span class="td-ht-node done">${arD(T.idx+1)}</span>
+            <span class="td-ht-line"><img src="assets/art/panda.webp" class="td-hop-panda" alt=""></span>
+            <span class="td-ht-node next">${arD(nxt+1)}</span>
+          </div>
+          <div class="td-win-row">
+            <button class="td-cta" id="td-go-next" dir="ltr">▶ Next: ${esc(nextSt.title)}</button>
+            <a class="td-pill big star" href="#b-garden">🎁 هداياي</a>
+          </div>
+        </div>`;
+        document.getElementById('td-go-next').onclick = ()=>cloudWipe(()=>launchStage(nxt, T.isJourney, T.filterWorld));
+      }
+    };
   }
 
-  /* =========================================================================
-     ENGINE 1: REAL SCRUB & CLEAN CANVAS (Wipe away mud/dirt with soap bubbles!)
-     ========================================================================= */
+  /* === ENGINE 1: BATH + SHOWER + FEED REAL CARTOON PETS === */
   function mountCleanGame(el, st){
     const t = st.target;
     el.innerHTML = `
-      <div class="td-prompt"><b dir="ltr">Rub with your finger to Clean! ${t.tool}</b><small>امسح بإصبعك لتنظيف ${esc(st.ar)}</small></div>
+      <div class="td-prompt"><b dir="ltr">Rub to Wash! ${t.tool}</b><small>امسح الطين بإصبعك لتنظيف ${esc(st.ar)}</small></div>
       <div class="td-progbar"><i id="td-clean-bar" style="width:0%"></i></div>
-      <div class="td-canvas-box" style="background:${t.bg}">
-        <div class="td-under-hero" id="td-under-hero">${t.em}</div>
+      <div class="td-canvas-box" id="td-clean-wrap" style="background:${t.bg}">
+        ${t.img ? `<img src="${esc(t.img)}" alt="" class="td-pet-art" id="td-under-hero">` : `<div class="td-under-hero" id="td-under-hero">${t.em}</div>`}
         <canvas id="td-clean-cv" width="460" height="360"></canvas>
       </div>`;
-    document.getElementById('td-hear-btn').onclick = ()=>tspeak('Rub with your finger to clean!', st.ar);
-    tspeak('Oh no, it is dirty! Rub with your finger to clean it!', st.ar);
+    document.getElementById('td-hear-btn').onclick = ()=>speakClip(st.clip || 'wash_mud', 'Rub with your finger to clean!');
+    speakClip(st.clip || 'wash_mud', 'Rub with your finger to wash it clean!');
+    scheduleGhostHand(document.getElementById('td-clean-wrap'), 'rub');
 
-    const cv = document.getElementById('td-clean-cv');
-    const g = cv.getContext('2d');
-    // Paint mud/dirt spots on top layer
+    const cv = document.getElementById('td-clean-cv'), g = cv.getContext('2d');
     const spots = [];
-    for(let i=0;i<26;i++){
-      const x = 85 + Math.random()*290, y = 65 + Math.random()*230, r = 26 + Math.random()*26;
+    for(let i=0;i<24;i++){
+      const x = 90 + Math.random()*280, y = 65 + Math.random()*230, r = 26 + Math.random()*24;
       spots.push({x, y, r, clean: false});
-      g.fillStyle = t.dirt;
-      g.beginPath(); g.arc(x, y, r, 0, Math.PI*2); g.fill();
-      g.fillStyle = 'rgba(0,0,0,0.16)';
-      g.beginPath(); g.arc(x+6, y+6, r*0.65, 0, Math.PI*2); g.fill();
+      g.fillStyle = t.dirt; g.beginPath(); g.arc(x, y, r, 0, Math.PI*2); g.fill();
+      g.fillStyle = 'rgba(0,0,0,0.16)'; g.beginPath(); g.arc(x+5, y+5, r*0.6, 0, Math.PI*2); g.fill();
     }
     let rubbing = false, cleaned = 0;
-    const pos = e=>{ const r = cv.getBoundingClientRect(); return [(e.clientX - r.left)*460/r.width, (e.clientY - r.top)*360/r.height]; };
+    const pos = e=>{ const r = cv.getBoundingClientRect(); return [(e.clientX-r.left)*460/r.width, (e.clientY-r.top)*360/r.height]; };
     function scrub(e){
-      const [x, y] = pos(e);
+      const [x,y] = pos(e);
       g.globalCompositeOperation = 'destination-out';
-      g.beginPath(); g.arc(x, y, 36, 0, Math.PI*2); g.fill();
+      g.beginPath(); g.arc(x, y, 38, 0, Math.PI*2); g.fill();
       g.globalCompositeOperation = 'source-over';
-      // Spawn visual soap bubble
       if(Math.random() < 0.35){
-        playBubble();
-        const b = document.createElement('span');
-        b.className = 'td-soap-bub'; b.textContent = t.tool === '🫧' ? '🫧' : '✨';
-        b.style.left = (x/460*100) + '%'; b.style.top = (y/360*100) + '%';
-        cv.parentElement.appendChild(b);
-        setTimeout(()=>b.remove(), 650);
+        sfxDo('bubble');
+        const b = document.createElement('span'); b.className='td-soap-bub'; b.textContent='🫧';
+        b.style.left=(x/460*100)+'%'; b.style.top=(y/360*100)+'%';
+        cv.parentElement.appendChild(b); setTimeout(()=>b.remove(), 650);
       }
-      spots.forEach(s=>{
-        if(!s.clean && Math.hypot(s.x - x, s.y - y) < s.r + 28){ s.clean = true; cleaned++; }
-      });
-      const pct = Math.min(100, Math.round((cleaned / spots.length) * 100));
-      const bar = document.getElementById('td-clean-bar');
-      if(bar) bar.style.width = pct + '%';
+      spots.forEach(s=>{ if(!s.clean && Math.hypot(s.x-x, s.y-y) < s.r+28){ s.clean=true; cleaned++; } });
+      const pct = Math.min(100, Math.round((cleaned/spots.length)*100));
+      const bar = document.getElementById('td-clean-bar'); if(bar) bar.style.width = pct + '%';
       if(pct >= 88 && !T.done){
-        g.clearRect(0, 0, 460, 360);
-        if(bar) bar.style.width = '100%';
-        const h = document.getElementById('td-under-hero');
-        if(h) h.classList.add('sparkle');
-        if(t.shower || t.food){
-          setTimeout(()=>mountShowerAndFeed(el, st), 550);
-        } else {
-          setTimeout(()=>completeStage(t.cleanWord + ' Yay!', t.cleanAr, t.em), 650);
-        }
+        g.clearRect(0,0,460,360); if(bar) bar.style.width='100%';
+        const h = document.getElementById('td-under-hero'); if(h) h.classList.add('sparkle','squash');
+        if(t.shower || t.food) setTimeout(()=>mountShowerAndFeed(el, st), 550);
+        else setTimeout(()=>completeStage('clean_happy', t.cleanWord, t.cleanAr), 600);
       }
     }
-    cv.onpointerdown = e=>{ rubbing = true; cv.setPointerCapture(e.pointerId); scrub(e); };
+    cv.onpointerdown = e=>{ rubbing=true; cv.setPointerCapture(e.pointerId); scrub(e); };
     cv.onpointermove = e=>{ if(rubbing) scrub(e); };
-    cv.onpointerup = ()=>{ rubbing = false; };
+    cv.onpointerup = ()=>{ rubbing=false; };
   }
 
   function mountShowerAndFeed(el, st){
-    const t = st.target;
-    let rinsed = 0, bites = 0;
+    const t = st.target; let rinsed = 0, bites = 0;
     function drawShower(){
       el.innerHTML = `
         <div class="td-prompt"><b dir="ltr">Tap the Shower to Rinse! 🚿</b><small>اضغط الدش لترويش الحيوان بالماء النظيف (${arD(rinsed)}/٣)</small></div>
-        <div class="td-canvas-box" style="background:${t.bg}">
-          <div class="td-under-hero sparkle" id="td-rinse-hero">${t.em}</div>
+        <div class="td-canvas-box" id="td-sh-wrap" style="background:${t.bg}">
+          ${t.img ? `<img src="${esc(t.img)}" alt="" class="td-pet-art sparkle" id="td-rinse-hero">` : `<div class="td-under-hero sparkle">${t.em}</div>`}
           <button class="td-shower-btn" id="td-shower-btn">🚿</button>
         </div>`;
-      tspeak('Splash splash! Tap the shower to rinse!', 'روّشه بالماء!');
+      speakClip('shower_rinse', 'Splash splash! Tap the shower to rinse!');
       document.getElementById('td-shower-btn').onclick = ()=>{
-        rinsed++;
-        for(let i=0;i<5;i++){
+        rinsed++; sfxDo('shower');
+        const pet = document.getElementById('td-rinse-hero');
+        if(pet){ pet.classList.remove('squash'); void pet.offsetWidth; pet.classList.add('squash'); }
+        for(let i=0;i<6;i++){
           const d = document.createElement('span'); d.className='td-soap-bub'; d.textContent='💧';
-          d.style.left=(30+Math.random()*40)+'%'; d.style.top=(20+Math.random()*50)+'%';
+          d.style.left=(28+Math.random()*44)+'%'; d.style.top=(18+Math.random()*54)+'%';
           el.querySelector('.td-canvas-box').appendChild(d); setTimeout(()=>d.remove(), 650);
         }
-        playBubble();
         if(rinsed >= 3){
-          playCheer();
-          if(t.food) setTimeout(drawFeed, 500);
-          else completeStage(t.cleanWord + ' Yay!', t.cleanAr, t.em);
-        } else {
-          el.querySelector('.td-prompt small').textContent = `اضغط الدش لترويش الحيوان بالماء النظيف (${arD(rinsed)}/٣)`;
-        }
+          sfxDo('cheer');
+          if(t.food) setTimeout(drawFeed, 550);
+          else completeStage('clean_happy', t.cleanWord, t.cleanAr);
+        } else { el.querySelector('.td-prompt small').textContent = `اضغط الدش لترويش الحيوان بالماء النظيف (${arD(rinsed)}/٣)`; }
       };
     }
     function drawFeed(){
       const f = t.food;
       el.innerHTML = `
-        <div class="td-prompt"><b dir="ltr">Now Feed the ${esc(t.cleanWord)}! ${f.em}</b><small>أطعم الحيوان النظيف ${esc(f.ar)} (${arD(bites)}/٣)</small></div>
-        <div class="td-dress-stage"><span class="td-big-panda" id="td-pet-eat">${t.em}</span></div>
-        <div class="td-food-tray">
-          ${[0,1,2].map(i=>`<button class="td-food-btn${i<bites?' fed':''}" data-bite="${i}"><span class="em">${f.em}</span><b dir="ltr">${esc(f.en)}</b></button>`).join('')}
-        </div>`;
-      tspeak('Yummy! Feed the ' + f.en + '!', 'أطعمه ' + f.ar);
+        <div class="td-prompt"><b dir="ltr">Feed your Clean Friend! ${f.em}</b><small>أطعمه ${esc(f.ar)} (${arD(bites)}/٣)</small></div>
+        <div class="td-feed-stage">${t.img ? `<img src="${esc(t.img)}" alt="" class="td-pet-feed" id="td-pet-eat">` : `<span class="td-big-panda" id="td-pet-eat">${t.em}</span>`}</div>
+        <div class="td-food-tray">${[0,1,2].map(i=>`<button class="td-food-btn${i<bites?' fed':''}" data-bite="${i}"><span class="em">${f.em}</span><b dir="ltr">${esc(f.en)}</b></button>`).join('')}</div>`;
+      speakClip('feed_yummy', 'Now let us feed our clean friend! Yummy!');
       el.querySelectorAll('[data-bite]').forEach(b=>b.onclick=()=>{
         if(b.classList.contains('fed')) return;
-        b.classList.add('fed'); bites++;
+        b.classList.add('fed'); bites++; sfxDo('crunch');
         const pet = document.getElementById('td-pet-eat');
-        if(pet){ pet.classList.remove('td-pop'); void pet.offsetWidth; pet.classList.add('td-pop'); }
-        tone(380, 0.1, 'sine', 0.22, 0); tone(540, 0.14, 'sine', 0.22, 0.09);
+        if(pet){ pet.classList.remove('squash'); void pet.offsetWidth; pet.classList.add('squash'); }
         if(typeof burst==='function') burst('💖');
-        if(bites >= 3){
-          setTimeout(()=>completeStage('Clean and full! Happy animal! 💖', 'تروّش وشبع وصار سعيد! 💖', t.em), 600);
-        } else {
-          el.querySelector('.td-prompt small').textContent = `أطعم الحيوان النظيف ${esc(f.ar)} (${arD(bites)}/٣)`;
-        }
+        if(bites >= 3) setTimeout(()=>completeStage('clean_happy', t.cleanWord, 'تروّش وشبع وصار سعيد! 💖'), 550);
+        else el.querySelector('.td-prompt small').textContent = `أطعمه ${esc(f.ar)} (${arD(bites)}/٣)`;
       });
     }
     drawShower();
   }
 
-  /* =========================================================================
-     ENGINE 2: RAINBOW FINGER TRACING CANVAS (ABC / 123 / Arabic / Shapes)
-     ========================================================================= */
+  /* === ENGINE 2: RAINBOW FINGER TRACING === */
   function mountTraceGame(el, st){
     const t = st.target;
     el.innerHTML = `
       <div class="td-prompt"><b dir="ltr">Trace ${esc(t.char)} for ${esc(t.word)}! ${t.em}</b><small>مرّر إصبعك على المسار المضيء</small></div>
       <div class="td-progbar"><i id="td-tr-bar" style="width:0%"></i></div>
-      <div class="td-canvas-box trace-bg">
+      <div class="td-canvas-box trace-bg" id="td-tr-wrap">
         <canvas id="td-tr-cv" width="420" height="360"></canvas>
         <div class="td-tr-side"><span>${t.em}</span><b dir="ltr">${esc(t.word)}</b></div>
       </div>
-      <div class="td-music-foot">
-        <button class="td-pill" id="td-tr-clear">🧽 امسح</button>
-      </div>`;
-    document.getElementById('td-hear-btn').onclick = ()=>tspeak(`Trace ${t.char}! ${t.char} is for ${t.word}!`, st.ar);
-    tspeak(`Let's trace ${t.char}! ${t.char} is for ${t.word}!`, st.ar);
+      <div class="td-music-foot"><button class="td-pill" id="td-tr-clear">🧽 امسح</button></div>`;
+    document.getElementById('td-hear-btn').onclick = ()=>speakClip(st.clip, `Trace ${t.char}!`);
+    speakClip(st.clip, `Trace ${t.char}! ${t.char} is for ${t.word}!`);
+    scheduleGhostHand(document.getElementById('td-tr-wrap'), 'trace');
 
     const cv = document.getElementById('td-tr-cv'), g = cv.getContext('2d');
-    const m = document.createElement('canvas'); m.width = 420; m.height = 360;
-    const mg = m.getContext('2d');
-    const font = '900 265px "Readex Pro","Comic Sans MS",sans-serif';
-    mg.font = font; mg.textAlign = 'center'; mg.textBaseline = 'middle';
-    mg.lineWidth = 34; mg.lineJoin = 'round';
-    mg.strokeText(t.char, 210, 192); mg.fillText(t.char, 210, 192);
-    const D0 = mg.getImageData(0, 0, 420, 360).data;
-    const pts = [];
-    for(let y=0;y<360;y+=16) for(let x=0;x<420;x+=16){ if(D0[(y*420+x)*4+3] > 100) pts.push({x, y, hit:false}); }
+    const m = document.createElement('canvas'); m.width=420; m.height=360;
+    const mg = m.getContext('2d'), font = '900 265px "Readex Pro","Comic Sans MS",sans-serif';
+    mg.font=font; mg.textAlign='center'; mg.textBaseline='middle'; mg.lineWidth=34; mg.lineJoin='round';
+    mg.strokeText(t.char,210,192); mg.fillText(t.char,210,192);
+    const D0 = mg.getImageData(0,0,420,360).data, pts=[];
+    for(let y=0;y<360;y+=16) for(let x=0;x<420;x+=16) if(D0[(y*420+x)*4+3]>100) pts.push({x,y,hit:false});
 
     function drawGuide(){
-      g.clearRect(0, 0, 420, 360);
-      g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillStyle = '#ece6ff'; g.fillText(t.char, 210, 192);
-      g.setLineDash([8, 12]); g.lineWidth = 6; g.strokeStyle = '#7950f2';
-      g.strokeText(t.char, 210, 192); g.setLineDash([]);
-      if(pts[0]){
-        g.fillStyle = '#40c057'; g.beginPath(); g.arc(pts[0].x, pts[0].y, 16, 0, Math.PI*2); g.fill();
-        g.fillStyle = '#fff'; g.font = 'bold 16px sans-serif'; g.fillText('★', pts[0].x, pts[0].y+1);
-      }
+      g.clearRect(0,0,420,360); g.font=font; g.textAlign='center'; g.textBaseline='middle';
+      g.fillStyle='#ece6ff'; g.fillText(t.char,210,192);
+      g.setLineDash([8,12]); g.lineWidth=6; g.strokeStyle='#7950f2'; g.strokeText(t.char,210,192); g.setLineDash([]);
+      if(pts[0]){ g.fillStyle='#40c057'; g.beginPath(); g.arc(pts[0].x,pts[0].y,16,0,Math.PI*2); g.fill(); }
     }
     drawGuide();
-
-    let drawing = false, hue = 0, hits = 0;
-    const pos = e=>{ const r = cv.getBoundingClientRect(); return [(e.clientX - r.left)*420/r.width, (e.clientY - r.top)*360/r.height]; };
-    function stroke(x, y, start){
-      hue = (hue + 6) % 360;
-      g.strokeStyle = `hsl(${hue}, 92%, 55%)`;
-      g.lineWidth = 34; g.lineCap = 'round'; g.lineJoin = 'round';
-      if(start){ g.beginPath(); g.moveTo(x, y); }
-      else { g.lineTo(x, y); g.stroke(); g.beginPath(); g.moveTo(x, y); }
-      pts.forEach(p=>{ if(!p.hit && Math.hypot(p.x - x, p.y - y) < 42){ p.hit = true; hits++; } });
-      const pct = pts.length ? Math.min(100, Math.round((hits / pts.length) * 100)) : 100;
-      const bar = document.getElementById('td-tr-bar');
-      if(bar) bar.style.width = pct + '%';
-      if(Math.random() < 0.25) tone(360 + pct*4, 0.06, 'sine', 0.08, 0);
-      if(pct >= 62 && !T.done){
-        if(bar) bar.style.width = '100%';
-        setTimeout(()=>completeStage(`${t.char} is for ${t.word}! Amazing drawing!`, `رائع! رسمت ${t.char} — ${t.ar}`, t.em), 450);
-      }
+    let drawing=false, hue=0, hits=0;
+    const pos = e=>{ const r=cv.getBoundingClientRect(); return [(e.clientX-r.left)*420/r.width,(e.clientY-r.top)*360/r.height]; };
+    function stroke(x,y,start){
+      hue=(hue+6)%360; g.strokeStyle=`hsl(${hue},92%,55%)`; g.lineWidth=34; g.lineCap='round'; g.lineJoin='round';
+      if(start){ g.beginPath(); g.moveTo(x,y); } else { g.lineTo(x,y); g.stroke(); g.beginPath(); g.moveTo(x,y); }
+      pts.forEach(p=>{ if(!p.hit && Math.hypot(p.x-x,p.y-y)<42){ p.hit=true; hits++; } });
+      const pct = pts.length ? Math.min(100, Math.round((hits/pts.length)*100)) : 100;
+      const bar = document.getElementById('td-tr-bar'); if(bar) bar.style.width = pct+'%';
+      if(Math.random()<0.22 && window.AE) AE.tone(360+pct*4, 0.06, 'sine', 0.07, 0);
+      if(pct >= 62 && !T.done){ if(bar) bar.style.width='100%'; setTimeout(()=>completeStage('trace_good', t.char+' is for '+t.word, `رائع! رسمت ${t.char}`), 420); }
     }
-    cv.onpointerdown = e=>{ drawing = true; cv.setPointerCapture(e.pointerId); const [x,y] = pos(e); stroke(x,y,true); };
-    cv.onpointermove = e=>{ if(!drawing) return; const [x,y] = pos(e); stroke(x,y,false); };
-    cv.onpointerup = ()=>{ drawing = false; };
+    cv.onpointerdown = e=>{ drawing=true; cv.setPointerCapture(e.pointerId); const [x,y]=pos(e); stroke(x,y,true); };
+    cv.onpointermove = e=>{ if(!drawing)return; const [x,y]=pos(e); stroke(x,y,false); };
+    cv.onpointerup = ()=>{ drawing=false; };
     document.getElementById('td-tr-clear').onclick = ()=>{ pts.forEach(p=>p.hit=false); hits=0; document.getElementById('td-tr-bar').style.width='0%'; drawGuide(); };
   }
 
-  /* =========================================================================
-     ENGINE 3: SWIPE-TO-SLICE & COOK KITCHEN (Food)
-     ========================================================================= */
+  /* === ENGINE 3: COOKING KITCHEN (with real cartoon kitchen.webp) === */
   function mountCookGame(el, st){
-    const items = st.target.items.slice();
-    let idx = 0, sliced = 0;
-    function drawKitchen(){
+    const items = st.target.items.slice(); let idx=0, sliced=0;
+    function draw(){
       if(idx >= items.length){
         el.innerHTML = `<div class="td-cook-done">
-          <div class="td-monster chomp"><span class="m-face">😋</span></div>
+          <img src="assets/art/panda.webp" alt="Panda" class="td-pet-feed squash">
           <div class="td-dish-big">${st.target.dish}</div>
-          <button class="td-cta" id="td-feed-now" dir="ltr">🍽️ Feed Panda!</button>
-        </div>`;
-        tspeak('Yummy! Tap to feed Panda!');
-        document.getElementById('td-feed-now').onclick = ()=>completeStage('Nom nom nom! Delicious!', 'لذيذ جداً! طبخ رائع يا شيف!', st.target.dish);
+          <button class="td-cta" id="td-feed-now" dir="ltr">🍽️ Feed Panda!</button></div>`;
+        speakClip('feed_yummy', 'Yummy! Tap to feed Panda!');
+        document.getElementById('td-feed-now').onclick = ()=>{ sfxDo('crunch'); completeStage('yay_amazing', 'Delicious!', 'طبخ رائع يا شيف!'); };
         return;
       }
       const it = items[idx];
       el.innerHTML = `
-        <div class="td-prompt"><b dir="ltr">Swipe to Slice the ${esc(it.en)}! 🔪</b><small>مرّر إصبعك فوق ${esc(it.en)} لتقطيعه (${arD(idx+1)}/${arD(items.length)})</small></div>
-        <div class="td-board" id="td-board">
+        <div class="td-prompt"><b dir="ltr">Swipe to Slice ${esc(it.en)}! 🔪</b><small>مرّر إصبعك فوق ${esc(it.en)} (${arD(idx+1)}/${arD(items.length)})</small></div>
+        <div class="td-board" id="td-board" style="background:url('${esc(st.target.bgImg||'assets/art/kitchen.webp')}') center/cover no-repeat">
           <div class="td-chop-item" id="td-chop-item">${it.em}</div>
-          <div class="td-slice-hint">✂️ اسحب إصبعك هنا ✂️</div>
+          <div class="td-slice-hint">✂️ مرّر إصبعك هنا ✂️</div>
         </div>
-        <div class="td-bowl"><span>${st.target.dish}</span> ${items.slice(0, idx).map(x=>`<span>${x.em}</span>`).join('')}</div>`;
-      document.getElementById('td-hear-btn').onclick = ()=>tspeak('Swipe to slice the ' + it.en + '!');
-      tspeak('Slice the ' + it.en + '!');
-      const board = document.getElementById('td-board');
-      let startX = null;
+        <div class="td-bowl"><span>${st.target.dish}</span> ${items.slice(0,idx).map(x=>`<span>${x.em}</span>`).join('')}</div>`;
+      if(idx===0) speakClip('slice_food', 'Swipe to slice!');
+      scheduleGhostHand(document.getElementById('td-board'), 'rub');
+      const board = document.getElementById('td-board'); let sx = null;
       const doSlice = ()=>{
-        if(sliced > idx) return;
-        sliced = idx + 1;
-        playSlice();
-        const ch = document.getElementById('td-chop-item');
-        if(ch) ch.classList.add('sliced');
-        if(typeof burst === 'function') burst(it.em);
-        tspeak(it.en + '! Slice!').then(()=>{ idx++; drawKitchen(); });
+        if(sliced > idx) return; sliced = idx+1; sfxDo('slice');
+        const ch = document.getElementById('td-chop-item'); if(ch) ch.classList.add('sliced');
+        if(typeof burst==='function') burst(it.em);
+        if(typeof say==='function') say(it.en+'!',true,true);
+        setTimeout(()=>{ idx++; draw(); }, 550);
       };
-      board.onpointerdown = e=>{ startX = e.clientX; };
-      board.onpointermove = e=>{ if(startX !== null && Math.abs(e.clientX - startX) > 32){ startX = null; doSlice(); } };
-      board.onclick = ()=>doSlice(); // also forgiving tap for 2-year-olds!
+      board.onpointerdown = e=>{ sx = e.clientX; };
+      board.onpointermove = e=>{ if(sx!==null && Math.abs(e.clientX-sx)>30){ sx=null; doSlice(); } };
+      board.onclick = ()=>doSlice();
     }
-    drawKitchen();
+    draw();
   }
 
-  /* =========================================================================
-     ENGINE 4: REAL DRAG-AND-DROP PARK/OCEAN CLEANUP (Recycling)
-     ========================================================================= */
+  /* === ENGINE 4: PARK CLEANUP (with real park.webp background) === */
   function mountRecycleGame(el, st){
-    const bins = st.target.bins;
-    const rem = st.target.items.slice();
-    let blooms = 0, picked = null;
-
-    function drawPark(){
-      if(!rem.length){
-        return completeStage('The park is clean and full of flowers! 🌸', 'أحسنت! الحديقة نظيفة ومليئة بالزهور!', '🌸');
-      }
+    const bins = st.target.bins, rem = st.target.items.slice(); let blooms=0, picked=null;
+    function draw(){
+      if(!rem.length) return completeStage('yay_amazing', 'Clean Park!', 'أحسنت! الحديقة نظيفة ومزهرة 🌸');
       el.innerHTML = `
-        <div class="td-prompt"><b dir="ltr">Drag trash to the matching bin! ♻️</b><small>اسحب أو المس القطعة ثم المس السلة المناسبة لتنبت الزهور</small></div>
-        <div class="td-park-grass">
-          ${Array.from({length: blooms}, ()=>`<span class="td-flower">🌸</span>`).join('')}
-          ${rem.map((it, i)=>`<button class="td-trash${picked===i?' picked':''}" data-ti="${i}" draggable="true"><span>${it.em}</span><small dir="ltr">${esc(it.en)}</small></button>`).join('')}
+        <div class="td-prompt"><b dir="ltr">Clean the Park! ♻️</b><small>اسحب أو المس القطعة ثم السلة المناسبة</small></div>
+        <div class="td-park-grass" id="td-park-wrap" style="background:url('${esc(st.target.bgImg||'assets/art/park.webp')}') center/cover no-repeat">
+          ${Array.from({length:blooms},()=>`<span class="td-flower">🌸</span>`).join('')}
+          ${rem.map((it,i)=>`<button class="td-trash${picked===i?' picked':''}" data-ti="${i}"><span>${it.em}</span><small dir="ltr">${esc(it.en)}</small></button>`).join('')}
         </div>
-        <div class="td-bins">
-          ${bins.map(b=>`<button class="td-bin" data-bin="${esc(b.id)}" style="--bc:${b.color}">
-            <span class="em">${b.em}</span><b dir="ltr">${esc(b.en)}</b>
-          </button>`).join('')}
-        </div>`;
-      document.getElementById('td-hear-btn').onclick = ()=>tspeak('Clean the park! Put each item in the matching bin!');
-
+        <div class="td-bins">${bins.map(b=>`<button class="td-bin" data-bin="${esc(b.id)}" style="--bc:${b.color}"><span class="em">${b.em}</span><b dir="ltr">${esc(b.en)}</b></button>`).join('')}</div>`;
       function tryDrop(ti, binId){
         const it = rem[ti]; if(!it) return;
-        if(it.bin === binId){
-          rem.splice(ti, 1); picked = null; blooms++;
-          playCheer(); if(typeof burst === 'function') burst('🌸');
-          tspeak('Great! ' + it.en + '!');
-          drawPark();
-        } else {
-          const b = app.querySelector(`.td-bin[data-bin="${it.bin}"]`);
-          if(b) b.classList.add('glow');
-          tspeak('Try the glowing bin!');
-        }
+        if(it.bin === binId){ rem.splice(ti,1); picked=null; blooms++; sfxDo('cheer'); if(typeof burst==='function') burst('🌸'); draw(); }
+        else { const b = app.querySelector(`.td-bin[data-bin="${it.bin}"]`); if(b) b.classList.add('glow'); sfxDo('hop'); }
       }
-
       app.querySelectorAll('.td-trash').forEach(btn=>{
         const ti = +btn.dataset.ti;
-        btn.onclick = ()=>{ picked = ti; tspeak(rem[ti].en); drawPark(); };
-        // Real pointer drag for iPad & mouse!
+        btn.onclick = ()=>{ picked=ti; draw(); };
         btn.onpointerdown = e=>{
-          picked = ti;
-          btn.setPointerCapture(e.pointerId);
-          const sx = e.clientX, sy = e.clientY;
-          btn.onpointermove = ev=>{
-            btn.style.transform = `translate(${ev.clientX - sx}px, ${ev.clientY - sy}px) scale(1.18)`;
-            btn.style.zIndex = '20';
-          };
+          picked=ti; btn.setPointerCapture(e.pointerId); const sx=e.clientX, sy=e.clientY;
+          btn.onpointermove = ev=>{ btn.style.transform=`translate(${ev.clientX-sx}px,${ev.clientY-sy}px) scale(1.18)`; btn.style.zIndex='20'; };
           btn.onpointerup = ev=>{
-            btn.onpointermove = null; btn.style.transform = ''; btn.style.zIndex = '';
-            const hit = [...app.querySelectorAll('.td-bin')].find(b=>{
-              const r = b.getBoundingClientRect();
-              return ev.clientX >= r.left - 20 && ev.clientX <= r.right + 20 && ev.clientY >= r.top - 20 && ev.clientY <= r.bottom + 20;
-            });
+            btn.onpointermove=null; btn.style.transform=''; btn.style.zIndex='';
+            const hit = [...app.querySelectorAll('.td-bin')].find(b=>{ const r=b.getBoundingClientRect(); return ev.clientX>=r.left-20&&ev.clientX<=r.right+20&&ev.clientY>=r.top-20&&ev.clientY<=r.bottom+20; });
             if(hit) tryDrop(ti, hit.dataset.bin);
           };
         };
       });
-      app.querySelectorAll('.td-bin').forEach(b=>b.onclick=()=>{ if(picked !== null) tryDrop(picked, b.dataset.bin); });
+      app.querySelectorAll('.td-bin').forEach(b=>b.onclick=()=>{ if(picked!==null) tryDrop(picked, b.dataset.bin); });
     }
-    tspeak('Clean the park! Drag trash into the bins!');
-    drawPark();
+    speakClip('clean_park', 'Clean the park!');
+    draw();
   }
 
-  /* =========================================================================
-     ENGINE 5: MAGIC COLORING & STICKERS CANVAS (Art Studio)
-     ========================================================================= */
-  function mountColorGame(el, st){
-    const t = st.target;
-    const colors = ['#ff595e','#ff922b','#ffca3a','#51cf66','#339af0','#9b5de5','rainbow'];
-    let activeColor = 'rainbow', strokes = 0, hue = 0;
+  /* === ENGINE 5: PACK THE SWIM BAG (Montessori Routine + pool.webp) === */
+  function mountPackGame(el, st){
+    const items = st.target.items, packed = [];
+    const need = items.filter(x=>x.ok).length;
+    function draw(){
+      el.innerHTML = `
+        <div class="td-prompt"><b dir="ltr">Pack the Swim Bag! 🏊</b><small>جهّز شنطة المسبح (${arD(packed.length)}/${arD(need)})</small></div>
+        <div class="td-park-grass" style="background:url('${esc(st.target.bgImg||'assets/art/pool.webp')}') center/cover no-repeat;min-height:175px">
+          <div class="td-swim-bag">🎒 ${packed.map(x=>`<span>${x}</span>`).join('')}</div>
+        </div>
+        <div class="td-food-tray">${items.map((it,i)=>`<button class="td-food-btn${packed.includes(it.em)?' fed':''}" data-pi="${i}"><span class="em">${it.em}</span><b dir="ltr">${esc(it.en)}</b></button>`).join('')}</div>`;
+      app.querySelectorAll('[data-pi]').forEach(b=>b.onclick=()=>{
+        const it = items[+b.dataset.pi];
+        if(it.ok){
+          if(!packed.includes(it.em)) packed.push(it.em);
+          sfxDo('cheer'); if(typeof burst==='function') burst('💧');
+          if(packed.length >= need) setTimeout(()=>completeStage('yay_amazing', 'Ready for the pool! 🏊', 'أحسنت! شنطة السباحة جاهزة!'), 500);
+          else draw();
+        } else { b.classList.add('wobble'); sfxDo('hop'); setTimeout(()=>b.classList.remove('wobble'), 450); }
+      });
+    }
+    speakClip('pack_swim', 'Let us pack the swimming bag!');
+    draw();
+  }
+
+  /* === ENGINE 6: CALM BREATHING BUBBLE (SEL + Swimming Breath Control) === */
+  function mountBreatheGame(el, st){
+    let done = 0, need = st.target.cycles || 3, running = false;
     el.innerHTML = `
-      <div class="td-prompt"><b dir="ltr">Magic Paint: ${esc(t.en)}! ${t.em}</b><small>لوّن بإصبعك بالفرشاة السحرية وأضف ملصقات</small></div>
-      <div class="td-canvas-box trace-bg">
-        <div class="td-color-bg">${t.em}</div>
-        <canvas id="td-art-cv" width="460" height="330"></canvas>
-      </div>
+      <div class="td-prompt calm"><b dir="ltr">Calm Breathing Bubble 🫧</b><small>اضغط على الفقاعة وخذ نفساً هادئاً (${arD(done)}/${arD(need)})</small></div>
+      <button class="td-breathe-orb" id="td-b-orb"><span id="td-b-txt">اضغط هنا<br>🫧</span></button>`;
+    speakClip('breathe_calm', 'Breathe in slowly and blow a big calm bubble!');
+    document.getElementById('td-b-orb').onclick = (e)=>{
+      if(running) return; running = true;
+      const orb = e.currentTarget, txt = document.getElementById('td-b-txt');
+      orb.classList.add('inhale'); txt.innerHTML = 'شهيق…<br>Breathe in';
+      if(window.AE) AE.tone(330, 2.2, 'sine', 0.08, 0);
+      setTimeout(()=>{
+        orb.classList.remove('inhale'); orb.classList.add('exhale'); txt.innerHTML = 'زفير 🫧<br>Blow out';
+        sfxDo('bubble');
+        setTimeout(()=>{
+          orb.classList.remove('exhale'); running = false; done++;
+          el.querySelector('.td-prompt small').textContent = `اضغط على الفقاعة وخذ نفساً هادئاً (${arD(done)}/${arD(need)})`;
+          if(done >= need) completeStage('sweet_dreams', 'So calm and relaxed!', 'ممتاز! نفس هادئ وبطل في السباحة! 🫧');
+          else txt.innerHTML = 'مرة أخرى<br>🫧';
+        }, 2400);
+      }, 2400);
+    };
+  }
+
+  /* === ENGINE 7: MAGIC COLORING === */
+  function mountColorGame(el, st){
+    const t = st.target, colors = ['#ff595e','#ff922b','#ffca3a','#51cf66','#339af0','#9b5de5','rainbow'];
+    let activeColor = 'rainbow', hue = 0;
+    el.innerHTML = `
+      <div class="td-prompt"><b dir="ltr">Magic Paint: ${esc(t.en)}! ${t.em}</b><small>لوّن بإصبعك بالفرشاة السحرية</small></div>
+      <div class="td-canvas-box trace-bg" id="td-art-wrap"><div class="td-color-bg">${t.em}</div><canvas id="td-art-cv" width="460" height="330"></canvas></div>
       <div class="td-palette">
         ${colors.map(c=>`<button class="td-swatch${c===activeColor?' on':''}" data-c="${c}" style="background:${c==='rainbow'?'conic-gradient(red,yellow,lime,cyan,blue,magenta,red)':c}">${c==='rainbow'?'🌈':''}</button>`).join('')}
         <button class="td-pill" id="td-art-clear">🧽</button>
         <button class="td-cta small" id="td-art-done" dir="ltr">⭐ Finish!</button>
       </div>`;
-    document.getElementById('td-hear-btn').onclick = ()=>tspeak('Paint the ' + t.en + ' with magic colors!');
-    tspeak('Let us paint the ' + t.en + '!', st.ar);
-
-    const cv = document.getElementById('td-art-cv'), g = cv.getContext('2d');
-    let on = false;
-    const pos = e=>{ const r = cv.getBoundingClientRect(); return [(e.clientX - r.left)*460/r.width, (e.clientY - r.top)*330/r.height]; };
-    cv.onpointerdown = e=>{ on = true; cv.setPointerCapture(e.pointerId); const [x,y]=pos(e); g.beginPath(); g.moveTo(x,y); };
-    cv.onpointermove = e=>{
-      if(!on) return;
-      const [x,y] = pos(e);
-      hue = (hue + 5) % 360;
-      g.strokeStyle = activeColor === 'rainbow' ? `hsl(${hue},95%,56%)` : activeColor;
-      g.lineWidth = 24; g.lineCap = 'round';
-      g.lineTo(x,y); g.stroke(); g.beginPath(); g.moveTo(x,y);
-      strokes++;
-      if(strokes % 18 === 0) playBubble();
-    };
-    cv.onpointerup = ()=>{ on = false; };
-    app.querySelectorAll('.td-swatch').forEach(b=>b.onclick=()=>{
-      activeColor = b.dataset.c;
-      app.querySelectorAll('.td-swatch').forEach(x=>x.classList.toggle('on', x===b));
-      playBubble();
-    });
+    speakClip('magic_paint', 'Let us paint with magic colors!');
+    scheduleGhostHand(document.getElementById('td-art-wrap'), 'rub');
+    const cv = document.getElementById('td-art-cv'), g = cv.getContext('2d'); let on=false;
+    const pos = e=>{ const r=cv.getBoundingClientRect(); return [(e.clientX-r.left)*460/r.width,(e.clientY-r.top)*330/r.height]; };
+    cv.onpointerdown = e=>{ on=true; cv.setPointerCapture(e.pointerId); const [x,y]=pos(e); g.beginPath(); g.moveTo(x,y); };
+    cv.onpointermove = e=>{ if(!on)return; const [x,y]=pos(e); hue=(hue+5)%360; g.strokeStyle=activeColor==='rainbow'?`hsl(${hue},95%,56%)`:activeColor; g.lineWidth=24; g.lineCap='round'; g.lineTo(x,y); g.stroke(); g.beginPath(); g.moveTo(x,y); };
+    cv.onpointerup = ()=>{ on=false; };
+    app.querySelectorAll('.td-swatch').forEach(b=>b.onclick=()=>{ activeColor=b.dataset.c; app.querySelectorAll('.td-swatch').forEach(x=>x.classList.toggle('on',x===b)); sfxDo('bubble'); });
     document.getElementById('td-art-clear').onclick = ()=>g.clearRect(0,0,460,330);
-    document.getElementById('td-art-done').onclick = ()=>completeStage('What a beautiful ' + t.en + '! 🎨', 'رسمة رائعة يا فنان!', t.em);
+    document.getElementById('td-art-done').onclick = ()=>completeStage('yay_amazing', 'Beautiful art!', 'رسمة رائعة يا فنان! 🎨');
   }
 
-  /* =========================================================================
-     ENGINE 6: INTERACTIVE ANIMAL MUSIC BAND (Live Looping Beats + Xylophone!)
-     ========================================================================= */
+  /* === ENGINE 8: ANIMAL MUSIC BAND === */
   function mountBandGame(el, st){
     const players = [
-      {id:'drum', em:'🐼', inst:'🥁', en:'Panda Drum', on:true, fn:(step)=>{ if(step%2===0) tone(130,0.12,'triangle',0.3,0); }},
-      {id:'xylo', em:'🐥', inst:'🎹', en:'Chick Piano', on:false, fn:(step)=>{ const n=[523,659,784,659][step%4]; tone(n,0.16,'sine',0.2,0); }},
-      {id:'bass', em:'🐮', inst:'🎸', en:'Cowy Guitar', on:false, fn:(step)=>{ if(step%2===1) tone(220,0.2,'sawtooth',0.1,0); }},
-      {id:'bell', em:'🐱', inst:'🔔', en:'Kitty Bell', on:false, fn:(step)=>{ if(step%4===3) tone(1046,0.25,'sine',0.15,0); }}
+      {img:'assets/art/panda.webp', inst:'🥁', en:'Panda Drum', on:true, fn:(s)=>{ if(s%2===0 && window.AE) AE.tone(130,0.12,'triangle',0.28,0); }},
+      {img:'assets/art/puppy.webp', inst:'🎹', en:'Puppy Piano', on:false, fn:(s)=>{ if(window.AE) AE.tone([523,659,784,659][s%4],0.16,'sine',0.2,0); }},
+      {img:'assets/art/elephant.webp', inst:'🎺', en:'Elephant Horn', on:false, fn:(s)=>{ if(s%2===1 && window.AE) AE.tone(240,0.2,'triangle',0.15,0); }},
+      {img:'assets/art/kitty.webp', inst:'🔔', en:'Kitty Bell', on:false, fn:(s)=>{ if(s%4===3 && window.AE) AE.tone(1046,0.25,'sine',0.14,0); }}
     ];
     let step = 0;
     el.innerHTML = `
-      <div class="td-prompt"><b dir="ltr">Tap the Animals to Make a Band! 🎵</b><small>اضغط على كل حيوان ليبدأ العزف مع الفرقة!</small></div>
-      <div class="td-band-row">
-        ${players.map((p,i)=>`<button class="td-musician${p.on?' playing':''}" data-mi="${i}">
-          <span class="em">${p.em}</span><span class="inst">${p.inst}</span><b dir="ltr">${esc(p.en)}</b>
-        </button>`).join('')}
-      </div>
-      <div class="td-music-foot">
-        <button class="td-cta small" id="td-band-done" dir="ltr">⭐ Yay! Next Stage</button>
-      </div>`;
-    document.getElementById('td-hear-btn').onclick = ()=>tspeak('Tap the animals to play music together!');
-    tspeak('Tap the animals to play music!');
-
+      <div class="td-prompt"><b dir="ltr">Tap the Animals to Play! 🎵</b><small>اضغط على كل حيوان ليبدأ العزف مع الفرقة!</small></div>
+      <div class="td-band-row">${players.map((p,i)=>`<button class="td-musician${p.on?' playing':''}" data-mi="${i}">
+        <img src="${esc(p.img)}" alt="" class="td-band-img"><span class="inst">${p.inst}</span><b dir="ltr">${esc(p.en)}</b></button>`).join('')}</div>
+      <div class="td-music-foot"><button class="td-cta small" id="td-band-done" dir="ltr">⭐ Open Prize!</button></div>`;
+    speakClip('music_band', 'Tap the animals to play music!');
     bandTimer = setInterval(()=>{
-      players.forEach((p,i)=>{
-        if(p.on){
-          p.fn(step);
-          const btn = app.querySelector(`.td-musician[data-mi="${i}"]`);
-          if(btn){ btn.classList.remove('beat'); void btn.offsetWidth; btn.classList.add('beat'); }
-        }
-      });
+      players.forEach((p,i)=>{ if(p.on){ p.fn(step); const btn=app.querySelector(`.td-musician[data-mi="${i}"]`); if(btn){ btn.classList.remove('beat'); void btn.offsetWidth; btn.classList.add('beat'); } } });
       step++;
     }, 420);
-
-    app.querySelectorAll('.td-musician').forEach(b=>b.onclick=()=>{
-      const p = players[+b.dataset.mi];
-      p.on = !p.on;
-      b.classList.toggle('playing', p.on);
-      if(p.on) tspeak(p.en + '!');
-    });
-    document.getElementById('td-band-done').onclick = ()=>completeStage('Bravo! Best music band ever! 🎵', 'رائع! أجمل فرقة موسيقية!', '🎵');
+    app.querySelectorAll('.td-musician').forEach(b=>b.onclick=()=>{ const p=players[+b.dataset.mi]; p.on=!p.on; b.classList.toggle('playing',p.on); sfxDo('hop'); });
+    document.getElementById('td-band-done').onclick = ()=>completeStage('superstar', 'Best band ever!', 'رائع! أجمل فرقة موسيقية! 🎵');
   }
 
-  /* =========================================================================
-     ENGINE 7: SEASONS DRESS-UP
-     ========================================================================= */
-  function mountDressGame(el, st){
-    const t = st.target;
-    const worn = [];
-    const needed = t.items.filter(x=>x.ok).length;
-    function draw(){
-      el.innerHTML = `
-        <div class="td-prompt"><b dir="ltr">${esc(t.en)} Dress Panda! ${t.em}</b><small>${esc(t.ar)} — اضغط الملابس المناسبة للطقس</small></div>
-        <div class="td-dress-stage"><span class="td-big-panda">🐼</span><div class="td-worn">${worn.map(x=>`<span>${x}</span>`).join('')}</div></div>
-        <div class="td-food-tray">${t.items.map((it,i)=>`<button class="td-food-btn${worn.includes(it.em)?' fed':''}" data-di="${i}"><span class="em">${it.em}</span><b dir="ltr">${esc(it.en)}</b></button>`).join('')}</div>`;
-      app.querySelectorAll('[data-di]').forEach(b=>b.onclick=()=>{
-        const it = t.items[+b.dataset.di];
-        if(it.ok){
-          if(!worn.includes(it.em)) worn.push(it.em);
-          playCheer(); tspeak(it.en + '! Perfect!');
-          if(worn.length >= needed) setTimeout(()=>completeStage('Panda is ready for the rain! ☂️', 'أحسنت! الباندا جاهز للمطر!', '🐼'), 700);
-          else draw();
-        } else {
-          b.classList.add('wobble'); setTimeout(()=>b.classList.remove('wobble'), 450);
-          tspeak('Oops! It is rainy, not sunny!');
-        }
-      });
-    }
-    tspeak(t.en + ' Help Panda get dressed!');
-    draw();
-  }
-
-  /* =========================================================================
-     ENGINE 8: BEDTIME GOODNIGHT STARS
-     ========================================================================= */
+  /* === ENGINE 9: GOODNIGHT STARS === */
   function mountBedtimeGame(el, st){
     if(window.FP && FP.bedtime && !FP.bedtime.isOn()) FP.bedtime.set(true);
-    const friends = st.target.friends;
-    let asleep = 0;
+    const friends = st.target.friends; let asleep = 0;
     el.innerHTML = `<div class="td-night-sky">
       <div class="td-prompt calm"><b dir="ltr">Tap each friend to say Goodnight 🌙</b><small>المس كل صديق لتقول له: تصبح على خير</small></div>
       <div class="td-night-grid">${friends.map((f,i)=>`<button class="td-sleep-btn" data-fi="${i}"><span class="em">${f.em}</span><b dir="ltr">${esc(f.en)}</b><small>${esc(f.ar)}</small></button>`).join('')}</div>
-      <p class="td-dua">🌙 «بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا»</p>
-    </div>`;
-    tspeak('Time to rest. Tap each friend to say goodnight.');
+      <p class="td-dua">🌙 «بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا»</p></div>`;
+    speakClip('goodnight', 'Tap each friend to say goodnight.');
     app.querySelectorAll('.td-sleep-btn').forEach(b=>b.onclick=()=>{
       if(b.classList.contains('asleep')) return;
-      const f = friends[+b.dataset.fi];
-      b.classList.add('asleep');
-      tone(392 + asleep*40, 0.7, 'sine', 0.14, 0);
+      const f = friends[+b.dataset.fi]; b.classList.add('asleep');
+      if(window.AE) AE.tone(392+asleep*40, 0.7, 'sine', 0.12, 0);
       asleep++;
-      tspeak(f.en + '. Shhh…', f.ar);
-      if(asleep >= friends.length) setTimeout(()=>completeStage('Goodnight! Sweet dreams! 🌙', 'تصبح على خير، نوم العافية! 🌙', '🌙'), 1400);
+      if(typeof say==='function') say(f.en, true, true);
+      if(asleep >= friends.length) setTimeout(()=>completeStage('sweet_dreams', 'Sweet dreams!', 'تصبح على خير، نوم العافية! 🌙'), 1200);
     });
   }
 })();
