@@ -1,199 +1,52 @@
 {
+  "stages": [
+    {"id":"st1","world":"clean","type":"clean","title":"Wash & Feed the Puppy","ar":"روّش الجرو وأطعمه","target":{"em":"🐶","bg":"#a5d8ff","cleanWord":"Clean Puppy!","cleanAr":"جرو نظيف وسعيد!","dirt":"#795548","tool":"🧽","shower":true,"food":{"em":"🦴","en":"Bone","ar":"عظمة"}}},
+    {"id":"st2","world":"trace","type":"trace","title":"Trace Letter A","ar":"ارسم حرف A بالإصبع","target":{"char":"A","word":"Apple","ar":"تفاحة","em":"🍎","color":"#ff595e"}},
+    {"id":"st3","world":"food","type":"cook","title":"Slice & Make Fruit Salad","ar":"قطّع الفواكه وحضّر الطبق","target":{"dish":"🥗","items":[{"em":"🍎","en":"Apple"},{"em":"🍌","en":"Banana"},{"em":"🍓","en":"Strawberry"},{"em":"🍉","en":"Watermelon"}]}},
+    {"id":"st4","world":"recycling","type":"recycle","title":"Clean the Park!","ar":"نظّف الحديقة وافرز القمامة","target":{"bins":[{"id":"paper","em":"📄","en":"Paper","color":"#339af0"},{"id":"plastic","em":"🧴","en":"Plastic","color":"#fcc419"},{"id":"organic","em":"🍎","en":"Food","color":"#51cf66"}],"items":[{"em":"📰","en":"Newspaper","bin":"paper"},{"em":"🍼","en":"Bottle","bin":"plastic"},{"em":"🍌","en":"Banana peel","bin":"organic"},{"em":"📦","en":"Box","bin":"paper"},{"em":"🥤","en":"Cup","bin":"plastic"}]}},
+    {"id":"st5","world":"color","type":"color","title":"Magic Paint Butterfly","ar":"لوّن الفراشة بألوان سحرية","target":{"shape":"butterfly","en":"Butterfly","ar":"فراشة","em":"🦋"}},
+    {"id":"st6","world":"trace","type":"trace","title":"Trace Number 1","ar":"ارسم رقم 1","target":{"char":"1","word":"One Star","ar":"نجمة واحدة","em":"⭐","color":"#ffca3a"}},
+    {"id":"st7","world":"clean","type":"clean","title":"Bath & Feed Baby Elephant","ar":"روّش الفيل الصغير وأطعمه","target":{"em":"🐘","bg":"#d0ebff","cleanWord":"Happy Elephant!","cleanAr":"فيل نظيف وسعيد!","dirt":"#6d4c41","tool":"🫧","shower":true,"food":{"em":"🍌","en":"Banana","ar":"موزة"}}},
+    {"id":"st8","world":"instruments","type":"band","title":"Play the Animal Band","ar":"اعزف مع فرقة الحيوانات","target":{"en":"Music Band!","ar":"فرقة الموسيقى"}},
+    {"id":"st9","world":"trace","type":"trace","title":"Trace Letter B","ar":"ارسم حرف B","target":{"char":"B","word":"Bee","ar":"نحلة","em":"🐝","color":"#ff922b"}},
+    {"id":"st10","world":"food","type":"cook","title":"Make a Yummy Sandwich","ar":"حضّر ساندويتش لذيذ","target":{"dish":"🥪","items":[{"em":"🍞","en":"Bread"},{"em":"🧀","en":"Cheese"},{"em":"🍅","en":"Tomato"},{"em":"🥬","en":"Lettuce"}]}},
+    {"id":"st11","world":"clean","type":"clean","title":"Wash & Feed Kitty","ar":"روّش القطة وأطعمها السمكة","target":{"em":"🐱","bg":"#ffe3ec","cleanWord":"Sparkling Kitty!","cleanAr":"قطة نظيفة ولطيفة!","dirt":"#8d6e63","tool":"🧽","shower":true,"food":{"em":"🐟","en":"Fish","ar":"سمكة"}}},
+    {"id":"st12","world":"trace","type":"trace","title":"Trace Arabic أ","ar":"ارسم حرف أ بالعربي","target":{"char":"أ","word":"أسد Lion","ar":"أسد","em":"🦁","color":"#20c997"}},
+    {"id":"st13","world":"seasons","type":"dress","title":"Dress for the Weather","ar":"لبّس الباندا حسب الطقس","target":{"weather":"rain","em":"🌧️","en":"Rainy Day!","ar":"يوم ممطر!","items":[{"em":"☂️","en":"Umbrella","ok":true},{"em":"🥾","en":"Rain Boots","ok":true},{"em":"🧥","en":"Raincoat","ok":true},{"em":"🕶️","en":"Sunglasses","ok":false}]}},
+    {"id":"st14","world":"trace","type":"trace","title":"Trace Circle ○","ar":"ارسم دائرة جميلة","target":{"char":"O","word":"Orange","ar":"برتقالة","em":"🍊","color":"#fd7e14"}},
+    {"id":"st15","world":"color","type":"color","title":"Paint the Friendly Rocket","ar":"لوّن الصاروخ الفضائي","target":{"shape":"rocket","en":"Rocket","ar":"صاروخ","em":"🚀"}},
+    {"id":"st16","world":"trace","type":"trace","title":"Trace Letter C","ar":"ارسم حرف C","target":{"char":"C","word":"Cat","ar":"قطة","em":"🐱","color":"#ae3ec9"}},
+    {"id":"st17","world":"clean","type":"clean","title":"Brush the Happy Teeth","ar":"نظّف الأسنان بالفرشاة","target":{"em":"😁","bg":"#e7f5ff","cleanWord":"Shiny Teeth!","cleanAr":"أسنان نظيفة ولامعة!","dirt":"#c0a040","tool":"🪥"}},
+    {"id":"st18","world":"recycling","type":"recycle","title":"Ocean Rescue!","ar":"نظّف البحر وأنقذ الأسماك","target":{"bins":[{"id":"plastic","em":"🧴","en":"Plastic","color":"#fcc419"},{"id":"paper","em":"📄","en":"Paper","color":"#339af0"},{"id":"organic","em":"🌿","en":"Seaweed","color":"#20c997"}],"items":[{"em":"🥤","en":"Cup","bin":"plastic"},{"em":"🍼","en":"Bottle","bin":"plastic"},{"em":"📰","en":"Paper","bin":"paper"},{"em":"🍌","en":"Peel","bin":"organic"}]}},
+    {"id":"st19","world":"trace","type":"trace","title":"Trace Number 2","ar":"ارسم رقم 2","target":{"char":"2","word":"Two Ducks","ar":"بطتان","em":"🦆","color":"#339af0"}},
+    {"id":"st20","world":"bedtime","type":"bedtime","title":"Goodnight Stars","ar":"نجوم النوم الهادئة","target":{"friends":[{"em":"🌙","en":"Goodnight Moon","ar":"تصبح على خير يا قمر"},{"em":"🧸","en":"Goodnight Bear","ar":"تصبح على خير يا دبدوب"},{"em":"🦉","en":"Goodnight Owl","ar":"تصبح على خير يا بومة"},{"em":"⭐","en":"Goodnight Star","ar":"تصبح على خير يا نجمة"},{"em":"🐱","en":"Goodnight Kitty","ar":"تصبح على خير يا قطة"},{"em":"☁️","en":"Goodnight Cloud","ar":"تصبح على خير يا غيمة"}]}}
+  ],
   "worlds": [
-    {
-      "id": "animals",
-      "en": "Animals",
-      "ar": "الحيوانات",
-      "badge": "New",
-      "bg": "linear-gradient(135deg,#ff7eb3 0%,#ff758c 100%)",
-      "accent": "#ff4d79",
-      "mode": "discover-find",
-      "items": [
-        {"id": "lion", "em": "🦁", "en": "Lion", "ar": "أسد", "sound": "Roar!", "tone": [180, 140], "food": "🥩"},
-        {"id": "cat", "em": "🐱", "en": "Cat", "ar": "قطة", "sound": "Meow!", "tone": [660, 880], "food": "🐟"},
-        {"id": "dog", "em": "🐶", "en": "Dog", "ar": "كلب", "sound": "Woof woof!", "tone": [260, 220], "food": "🦴"},
-        {"id": "cow", "em": "🐮", "en": "Cow", "ar": "بقرة", "sound": "Mooo!", "tone": [196, 175], "food": "🌿"},
-        {"id": "duck", "em": "🦆", "en": "Duck", "ar": "بطة", "sound": "Quack quack!", "tone": [520, 480], "food": "🌾"},
-        {"id": "elephant", "em": "🐘", "en": "Elephant", "ar": "فيل", "sound": "Toot toot!", "tone": [310, 460], "food": "🥜"},
-        {"id": "sheep", "em": "🐑", "en": "Sheep", "ar": "خروف", "sound": "Baaa!", "tone": [392, 370], "food": "🌱"},
-        {"id": "frog", "em": "🐸", "en": "Frog", "ar": "ضفدع", "sound": "Ribbit ribbit!", "tone": [330, 520], "food": "🪲"}
-      ]
-    },
-    {
-      "id": "food",
-      "en": "Food",
-      "ar": "الطعام",
-      "badge": "Popular",
-      "bg": "linear-gradient(135deg,#1e90ff 0%,#0052d4 100%)",
-      "accent": "#1e90ff",
-      "mode": "feed",
-      "items": [
-        {"id": "apple", "em": "🍎", "en": "Apple", "ar": "تفاحة", "color": "#ff4d4f"},
-        {"id": "banana", "em": "🍌", "en": "Banana", "ar": "موزة", "color": "#ffd43b"},
-        {"id": "watermelon", "em": "🍉", "en": "Watermelon", "ar": "بطيخ", "color": "#ff6b81"},
-        {"id": "strawberry", "em": "🍓", "en": "Strawberry", "ar": "فراولة", "color": "#ff3b6b"},
-        {"id": "carrot", "em": "🥕", "en": "Carrot", "ar": "جزرة", "color": "#ff922b"},
-        {"id": "milk", "em": "🥛", "en": "Milk", "ar": "حليب", "color": "#74c0fc"},
-        {"id": "bread", "em": "🥪", "en": "Sandwich", "ar": "ساندويتش", "color": "#fcc419"},
-        {"id": "orange", "em": "🍊", "en": "Orange", "ar": "برتقالة", "color": "#ff7a00"}
-      ]
-    },
-    {
-      "id": "instruments",
-      "en": "Instruments",
-      "ar": "الموسيقى",
-      "badge": "New",
-      "bg": "linear-gradient(135deg,#20c997 0%,#0ca678 100%)",
-      "accent": "#12b886",
-      "mode": "music",
-      "notes": [
-        {"id": "c4", "label": "Do", "en": "Red", "ar": "أحمر", "freq": 261.63, "color": "#ff595e", "em": "🎵"},
-        {"id": "d4", "label": "Re", "en": "Orange", "ar": "برتقالي", "freq": 293.66, "color": "#ff924c", "em": "🎶"},
-        {"id": "e4", "label": "Mi", "en": "Yellow", "ar": "أصفر", "freq": 329.63, "color": "#ffca3a", "em": "⭐"},
-        {"id": "f4", "label": "Fa", "en": "Green", "ar": "أخضر", "freq": 349.23, "color": "#8ac926", "em": "🍀"},
-        {"id": "g4", "label": "Sol", "en": "Blue", "ar": "أزرق", "freq": 392.00, "color": "#1982c4", "em": "💧"},
-        {"id": "a4", "label": "La", "en": "Purple", "ar": "بنفسجي", "freq": 440.00, "color": "#6a4c93", "em": "🍇"}
-      ],
-      "drums": [
-        {"id": "drum", "em": "🥁", "en": "Drum", "ar": "طبل", "kind": "drum"},
-        {"id": "bell", "em": "🔔", "en": "Bell", "ar": "جرس", "kind": "bell"},
-        {"id": "maraca", "em": "🪇", "en": "Shaker", "ar": "شخشخة", "kind": "shaker"}
-      ]
-    },
-    {
-      "id": "recycling",
-      "en": "Recycling",
-      "ar": "الفرز والنظافة",
-      "badge": "New",
-      "bg": "linear-gradient(135deg,#51cf66 0%,#2b8a3e 100%)",
-      "accent": "#37b24d",
-      "mode": "sort",
-      "bins": [
-        {"id": "paper", "en": "Paper", "ar": "ورق", "em": "📄", "color": "#339af0"},
-        {"id": "plastic", "en": "Plastic", "ar": "بلاستيك", "em": "🧴", "color": "#fcc419"},
-        {"id": "organic", "en": "Food", "ar": "بقايا طعام", "em": "🍎", "color": "#51cf66"}
-      ],
-      "items": [
-        {"id": "newspaper", "em": "📰", "en": "Newspaper", "ar": "جريدة", "bin": "paper"},
-        {"id": "box", "em": "📦", "en": "Paper box", "ar": "كرتون", "bin": "paper"},
-        {"id": "notebook", "em": "📒", "en": "Paper", "ar": "ورق", "bin": "paper"},
-        {"id": "bottle", "em": "🍼", "en": "Bottle", "ar": "قارورة", "bin": "plastic"},
-        {"id": "cup", "em": "🥤", "en": "Cup", "ar": "كوب", "bin": "plastic"},
-        {"id": "jug", "em": "🧴", "en": "Plastic bottle", "ar": "علبة بلاستيك", "bin": "plastic"},
-        {"id": "peel", "em": "🍌", "en": "Banana peel", "ar": "قشر موز", "bin": "organic"},
-        {"id": "core", "em": "🍎", "en": "Apple", "ar": "تفاحة", "bin": "organic"},
-        {"id": "melon", "em": "🍉", "en": "Watermelon", "ar": "بطيخ", "bin": "organic"}
-      ]
-    },
-    {
-      "id": "colors",
-      "en": "Colors & Shapes",
-      "ar": "الألوان والأشكال",
-      "badge": "Fun",
-      "bg": "linear-gradient(135deg,#ff922b 0%,#f76707 100%)",
-      "accent": "#fd7e14",
-      "mode": "bubbles",
-      "items": [
-        {"id": "red-circle", "en": "Red circle", "ar": "دائرة حمراء", "color": "#ff4d4f", "shape": "circle", "em": "🔴"},
-        {"id": "blue-star", "en": "Blue star", "ar": "نجمة زرقاء", "color": "#339af0", "shape": "star", "em": "⭐"},
-        {"id": "yellow-sun", "en": "Yellow", "ar": "أصفر", "color": "#ffd43b", "shape": "circle", "em": "🟡"},
-        {"id": "green-leaf", "en": "Green", "ar": "أخضر", "color": "#40c057", "shape": "square", "em": "🟢"},
-        {"id": "purple-heart", "en": "Purple heart", "ar": "قلب بنفسجي", "color": "#ae3ec9", "shape": "heart", "em": "💜"},
-        {"id": "orange-tri", "en": "Orange triangle", "ar": "مثلث برتقالي", "color": "#ff922b", "shape": "triangle", "em": "🔺"}
-      ]
-    },
-    {
-      "id": "seasons",
-      "en": "Seasons",
-      "ar": "الفصول والطقس",
-      "badge": "New",
-      "bg": "linear-gradient(135deg,#a5d8ff 0%,#4dabf7 100%)",
-      "accent": "#228be6",
-      "mode": "weather",
-      "items": [
-        {"id": "sun", "em": "☀️", "en": "Sunny Summer!", "ar": "صيف مشمس", "scene": "summer", "sky": "#4dabf7", "particles": ["☀️", "🌻", "🦋"], "say": "It is sunny! Summer!"},
-        {"id": "rain", "em": "🌧️", "en": "Rainy Cloud!", "ar": "مطر وغيوم", "scene": "rain", "sky": "#5c7cfa", "particles": ["💧", "☔", "🌈"], "say": "Pitter patter! It is rainy!"},
-        {"id": "snow", "em": "❄️", "en": "Snowy Winter!", "ar": "شتاء مثلج", "scene": "winter", "sky": "#748ffc", "particles": ["❄️", "⛄", "🧣"], "say": "Brrr! Snowy winter!"},
-        {"id": "spring", "em": "🌸", "en": "Flowery Spring!", "ar": "ربيع مزهر", "scene": "spring", "sky": "#63e6be", "particles": ["🌸", "🌷", "🐝"], "say": "Look at the flowers! Spring!"}
-      ]
-    },
-    {
-      "id": "vehicles",
-      "en": "Vehicles",
-      "ar": "السيارات والعالم",
-      "badge": "Go!",
-      "bg": "linear-gradient(135deg,#ffd43b 0%,#fab005 100%)",
-      "accent": "#f59f00",
-      "mode": "sort",
-      "bins": [
-        {"id": "sky", "en": "Sky", "ar": "السماء", "em": "☁️", "color": "#4dabf7"},
-        {"id": "road", "en": "Road", "ar": "الطريق", "em": "🛣️", "color": "#868e96"},
-        {"id": "sea", "en": "Sea", "ar": "البحر", "em": "🌊", "color": "#15aabf"}
-      ],
-      "items": [
-        {"id": "plane", "em": "✈️", "en": "Airplane", "ar": "طائرة", "bin": "sky", "sound": "Whoosh!"},
-        {"id": "heli", "em": "🚁", "en": "Helicopter", "ar": "هليكوبتر", "bin": "sky", "sound": "Whirrr!"},
-        {"id": "car", "em": "🚗", "en": "Car", "ar": "سيارة", "bin": "road", "sound": "Beep beep!"},
-        {"id": "bus", "em": "🚌", "en": "Bus", "ar": "حافلة", "bin": "road", "sound": "Honk honk!"},
-        {"id": "train", "em": "🚂", "en": "Train", "ar": "قطار", "bin": "road", "sound": "Choo choo!"},
-        {"id": "boat", "em": "⛵", "en": "Boat", "ar": "قارب", "bin": "sea", "sound": "Splash!"},
-        {"id": "ship", "em": "🚢", "en": "Ship", "ar": "سفينة", "bin": "sea", "sound": "Toot toot!"}
-      ]
-    },
-    {
-      "id": "bedtime",
-      "en": "Goodnight Stars",
-      "ar": "نجوم النوم 🌙",
-      "badge": "Calm",
-      "bg": "linear-gradient(135deg,#3b2d85 0%,#1a1446 100%)",
-      "accent": "#7950f2",
-      "mode": "bedtime",
-      "friends": [
-        {"id": "moon", "em": "🌙", "en": "Goodnight, Moon", "ar": "تصبح على خير يا قمر"},
-        {"id": "bear", "em": "🧸", "en": "Goodnight, Teddy Bear", "ar": "تصبح على خير يا دبدوب"},
-        {"id": "owl", "em": "🦉", "en": "Goodnight, Little Owl", "ar": "تصبح على خير يا بومة"},
-        {"id": "cat", "em": "🐱", "en": "Goodnight, Kitty", "ar": "تصبح على خير يا قطة"},
-        {"id": "star", "em": "⭐", "en": "Goodnight, Little Star", "ar": "تصبح على خير يا نجمة"},
-        {"id": "cloud", "em": "☁️", "en": "Goodnight, Soft Cloud", "ar": "تصبح على خير يا غيمة"}
-      ]
-    }
+    {"id":"trace","en":"Trace ABC & 123","ar":"رسم الحروف والأرقام","badge":"Hot","bg":"linear-gradient(135deg,#ff6b6b 0%,#ff922b 100%)","accent":"#ff6b6b"},
+    {"id":"clean","en":"Clean & Wash","ar":"التنظيف والغسيل","badge":"New","bg":"linear-gradient(135deg,#22b8cf 0%,#339af0 100%)","accent":"#22b8cf"},
+    {"id":"food","en":"Cooking Kitchen","ar":"الطبخ وتقطيع الطعام","badge":"Yum","bg":"linear-gradient(135deg,#1e90ff 0%,#364fc7 100%)","accent":"#1e90ff"},
+    {"id":"recycling","en":"Park Cleanup","ar":"تنظيف الحديقة والفرز","badge":"New","bg":"linear-gradient(135deg,#51cf66 0%,#2b8a3e 100%)","accent":"#37b24d"},
+    {"id":"color","en":"Magic Coloring","ar":"التلوين السحري","badge":"Art","bg":"linear-gradient(135deg,#f06595 0%,#ae3ec9 100%)","accent":"#e64980"},
+    {"id":"instruments","en":"Music Band","ar":"فرقة الموسيقى","badge":"Play","bg":"linear-gradient(135deg,#20c997 0%,#0ca678 100%)","accent":"#12b886"},
+    {"id":"seasons","en":"Seasons & Dress","ar":"الفصول والتلبيس","badge":"New","bg":"linear-gradient(135deg,#74c0fc 0%,#4c6ef5 100%)","accent":"#4c6ef5"},
+    {"id":"bedtime","en":"Goodnight Stars","ar":"نجوم النوم 🌙","badge":"Calm","bg":"linear-gradient(135deg,#3b2d85 0%,#1a1446 100%)","accent":"#7950f2"}
   ],
   "garden": [
-    {"stars": 1, "em": "🌻", "en": "Sunflower", "ar": "زهرة الشمس"},
-    {"stars": 2, "em": "🦋", "en": "Butterfly", "ar": "فراشة"},
-    {"stars": 3, "em": "🐱", "en": "Happy Cat", "ar": "قطة سعيدة"},
-    {"stars": 5, "em": "🌈", "en": "Rainbow", "ar": "قوس قزح"},
-    {"stars": 7, "em": "🐶", "en": "Puppy", "ar": "جرو لطيف"},
-    {"stars": 10, "em": "🐘", "en": "Baby Elephant", "ar": "فيل صغير"},
-    {"stars": 14, "em": "🎈", "en": "Magic Balloon", "ar": "بالون سحري"},
-    {"stars": 18, "em": "🦁", "en": "Friendly Lion", "ar": "أسد لطيف"},
-    {"stars": 24, "em": "🚀", "en": "Space Rocket", "ar": "صاروخ فضاء"},
-    {"stars": 30, "em": "🏰", "en": "Wonder Castle", "ar": "قلعة العجائب"}
+    {"stars":1,"em":"🌻","en":"Sunflower","ar":"زهرة الشمس"},
+    {"stars":2,"em":"🦋","en":"Butterfly","ar":"فراشة"},
+    {"stars":4,"em":"🐶","en":"Clean Puppy","ar":"جرو نظيف"},
+    {"stars":6,"em":"🌈","en":"Rainbow","ar":"قوس قزح"},
+    {"stars":8,"em":"🚗","en":"Shiny Car","ar":"سيارة لامعة"},
+    {"stars":11,"em":"🐘","en":"Baby Elephant","ar":"فيل صغير"},
+    {"stars":14,"em":"🎈","en":"Magic Balloon","ar":"بالون سحري"},
+    {"stars":17,"em":"🦁","en":"Friendly Lion","ar":"أسد لطيف"},
+    {"stars":20,"em":"🚀","en":"Space Rocket","ar":"صاروخ فضاء"},
+    {"stars":25,"em":"🏰","en":"Wonder Castle","ar":"قلعة العجائب"}
   ],
   "coplay": [
-    {
-      "em": "🐾",
-      "t": "قلّدوا الحيوانات معاً",
-      "how": "بعد لعبة الحيوانات، امشوا في الغرفة مثل الفيل أو اقفزوا مثل الضفدع وقولوا الكلمة بالإنجليزي!",
-      "en": ["Jump like a frog!", "Walk like an elephant!", "Roar like a lion!"]
-    },
-    {
-      "em": "🧺",
-      "t": "فرز الألوان في البيت",
-      "how": "اطلب منه يحضر شيئاً أحمر أو أصفر من الغرفة — سيتذكر الألوان بسرعة مذهلة.",
-      "en": ["Find something red!", "Find something yellow!", "Yay, you found it!"]
-    },
-    {
-      "em": "🎵",
-      "t": "إيقاع التصفيق",
-      "how": "صفّق مرتين ببطء واطلب منه يقلّدك، ثم زِد السرعة بمرح.",
-      "en": ["Clap, clap!", "Your turn!", "Again, faster!"]
-    },
-    {
-      "em": "🌙",
-      "t": "طقس تصبح على خير",
-      "how": "قبل النوم بدقيقتين، العبوا «نجوم النوم» معاً ثم قولوا «تصبح على خير» لألعابه في الغرفة واقرأوا آية الكرسي والمعوذات.",
-      "en": ["Goodnight, toys!", "Time to sleep!", "Sweet dreams!"]
-    }
+    {"em":"🧽","t":"لعبة التنظيف الحقيقية","how":"بعد مرحلة التنظيف في التطبيق، أعطه منديلًا صغيرًا ليمسح طاولته ويقول: Clean! Clean!","en":["Wipe, wipe, wipe!","So clean!","Good job!"]},
+    {"em":"✏️","t":"رسم الحروف بالهواء أو الرمل","how":"بعد رسم حرف A أو 1 بالإصبع، ارسموه معاً في الهواء بأصابعكم بصوت مرح.","en":["Trace the letter A!","Big line down!","Yay, you drew it!"]},
+    {"em":"🥗","t":"الشيف الصغير في المطبخ","how":"دعه يساعدك في غسل التفاحة أو وضع الخبز في الصحن مع تسمية كل قطعة بالإنجليزي.","en":["Wash the apple!","Slice, slice!","Yummy!"]},
+    {"em":"🌙","t":"طقس تصبح على خير","how":"قبل النوم العبوا مرحلة «نجوم النوم» ثم قولوا تصبح على خير لألعابه واقرأوا أذكار النوم.","en":["Goodnight, toys!","Time to sleep!","Sweet dreams!"]}
   ]
 }

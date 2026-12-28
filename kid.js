@@ -25,6 +25,7 @@ function kidHome(){
     <div class="khello"><span class="owl bob">${OWL}</span><div><h1 dir="ltr">Hello, Noura! 👋</h1><p>عالم نورة: نلعب ونتعلم إنجليزي</p></div></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
       ${nx?`<a class="kplay" dir="ltr" href="#k-${esc(nx.id)}"><span>▶</span> Let's play!</a>`:''}
+      <a class="kplay" style="background:linear-gradient(135deg,#22b8cf,#339af0)" href="#k-draw">🎨 مرسم نورة</a>
       <a class="kplay" style="background:linear-gradient(135deg,#7950f2,#ae3ec9)" href="#k-stickers">✨ ألبوم الملصقات</a>
     </div>
   </div><div class="clouds"></div></section>
