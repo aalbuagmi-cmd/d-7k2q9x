@@ -470,6 +470,7 @@
       <div class="fp-hstat"><span>⭐ نجوم العائلة: <b>${arD(total)}</b></span></div>
       <div class="fp-hacts">
         <button class="btn small ${on ? 'ok' : 'ghost'}" id="fp-bed-toggle">${on ? '☀️ الوضع النهاري' : '🌙 وضع ما قبل النوم'}</button>
+        <button class="btn small ghost" id="fp-share-btn">📤 شارك الرابط</button>
         ${on ? `<a class="btn small" href="#b-bedtime">⭐ نجوم النوم</a><a class="btn small ghost" href="#q-adhkar-sleep">🤲 أذكار النوم</a>` : ''}
       </div>
     </div>`;
@@ -477,6 +478,21 @@
   function bindHomeStrip(){
     const b = document.getElementById('fp-bed-toggle');
     if(b) b.onclick = ()=>{ bedtime.toggle(); if(typeof render === 'function') render(); };
+    const sh = document.getElementById('fp-share-btn');
+    if(sh) sh.onclick = async ()=>{
+      const url = location.origin + location.pathname;
+      const data = { title: 'دفتر العائلة للتعلّم واللعب', text: 'جرّبوا تطبيق دفتر العائلة للتعلّم واللعب لجميع الأعمار!', url };
+      try{
+        if(navigator.share){ await navigator.share(data); return; }
+      }catch(e){}
+      try{
+        await navigator.clipboard.writeText(url);
+        sh.textContent = '✓ تم نسخ الرابط';
+        setTimeout(()=>{ sh.textContent = '📤 شارك الرابط'; }, 2200);
+      }catch(e){
+        prompt('انسخ الرابط وشاركه:', url);
+      }
+    };
   }
 
   /* --- 11. Parent Dashboard Extra Panel (Baby Name/Age/Lang + Bedtime Timer + Family Stars) --- */
